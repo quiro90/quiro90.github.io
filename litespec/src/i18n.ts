@@ -1,0 +1,126 @@
+export type Lang = 'es' | 'en';
+
+export const REPO = 'https://github.com/quiro90/liteSpec';
+export const RELEASES = `${REPO}/releases`;
+export const LATEST = `${REPO}/releases/latest`;
+export const VERSION = 'v0.1.9';
+
+export const agents = [
+  'Claude Code', 'Codex', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Gemini CLI', 'Antigravity',
+  'Qwen Code', 'Cline', 'Zed', 'Qoder CLI', 'Devin Local', 'MiniMax Code', 'ADE',
+];
+
+const t = {
+  es: {
+    title: 'LiteSpec — Specs cortas para agentes de IA',
+    description: 'LiteSpec divide el trabajo en pasos chicos y verificables para agentes de IA, con menos tokens y el mismo resultado.',
+    nav: { synopsis: 'Synopsis', install: 'Instalación', workflow: 'Workflow', changelog: 'Changelog' },
+    themeLabel: 'Cambiar tema',
+    langLabel: 'English',
+    badge: 'Experimental',
+    taglineA: 'Specs cortas para agentes de IA.',
+    taglineB: 'Menos tokens, mismo resultado.',
+    ctaDownload: 'Descargar',
+    ctaGithub: 'Ver en GitHub',
+    synopsisKicker: 'Synopsis',
+    synopsisTitle: 'Lo justo para que el agente avance, nada más.',
+    synopsisText: 'LiteSpec divide cada cambio en pasos chicos, cada uno con el contexto necesario para ejecutarlo y verificarlo, sin cargar todo el proyecto en cada lectura. La documentación que genera sigue la misma idea: mínima, ordenada por tema y útil para seguir trabajando sin reconstruir conversaciones.',
+    features: [
+      { t: 'Pasos chicos', d: 'Un spec.md como índice y pasos con contexto, tareas y checks.' },
+      { t: 'Verificación por paso', d: 'Cada paso entrega un resultado comprobable antes de seguir.' },
+      { t: 'Docs vivas', d: 'Notas por tema en .litespec/docs, compatibles con Obsidian.' },
+    ],
+    adoptionKicker: 'Adoption',
+    adoptionTitle: 'Mismo resultado, menos texto.',
+    adoptionText: 'LiteSpec y OpenSpec, que lo inspiró, resolvieron la misma tarea sobre tinydb con un cambio de decisión a mitad de camino.',
+    stats: [
+      { v: 60, p: '−', s: '%', l: 'texto de spec', n: 'Sonnet · 2.960 → 1.197 palabras' },
+      { v: 15, p: '−', s: '%', l: 'costo', n: 'Sonnet · USD 1,42 → 1,20' },
+      { v: 12, p: '−', s: '%', l: 'tiempo', n: 'Sonnet · 6m30s → 5m43s' },
+      { v: 57, p: '', s: '/57', l: 'tests ocultos', n: 'Igual que OpenSpec' },
+    ],
+    adoptionNote: 'Benchmark simple, de una sola tarea: tomalo como una indicación.',
+    adoptionLink: 'Resultados completos y método',
+    installKicker: 'Instalación',
+    installTitle: 'Un ejecutable. Sin dependencias.',
+    installText: 'Descargá el paquete de tu sistema desde GitHub Releases, extraelo y ejecutalo en la raíz de tu proyecto. Funciona offline, sin Go, Node ni Python.',
+    installSoon: 'npm · yarn · nix — próximamente',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    compatKicker: 'Compatibilidad',
+    compatTitle: 'Funciona con tus agentes.',
+    compatText: 'El instalador agrega las skills de LiteSpec a varios agentes en una sola corrida, por proyecto o para todos tus proyectos.',
+    workflowKicker: 'Workflow',
+    workflowTitle: 'Cuatro pasos, una sesión.',
+    steps: [
+      { t: 'Explore', d: 'Revisa el contexto relevante y confirma objetivo y alcance.' },
+      { t: 'Propose', d: 'Prepara spec.md como índice y pasos con contexto, tareas y checks.' },
+      { t: 'Apply', d: 'Ejecuta los pasos autorizados, corre los checks y reporta lo que falta.' },
+      { t: 'Archive', d: 'Reconcilia el spec y las docs vivas con las decisiones finales y archiva.' },
+    ],
+    linksKicker: 'Links',
+    links: [
+      { t: 'GitHub', h: REPO },
+      { t: 'Releases', h: RELEASES },
+      { t: 'Changelog', h: RELEASES },
+      { t: 'Licencia MIT', h: `${REPO}/blob/main/LICENSE` },
+    ],
+  },
+  en: {
+    title: 'LiteSpec — Short specs for AI agents',
+    description: 'LiteSpec breaks work into small, verifiable steps for AI agents, with fewer tokens and the same result.',
+    nav: { synopsis: 'Synopsis', install: 'Install', workflow: 'Workflow', changelog: 'Changelog' },
+    themeLabel: 'Toggle theme',
+    langLabel: 'Español',
+    badge: 'Experimental',
+    taglineA: 'Short specs for AI agents.',
+    taglineB: 'Fewer tokens, same result.',
+    ctaDownload: 'Download',
+    ctaGithub: 'View on GitHub',
+    synopsisKicker: 'Synopsis',
+    synopsisTitle: 'Just enough for the agent to move forward.',
+    synopsisText: 'LiteSpec breaks every change into small steps, each with enough context to execute and verify it, without loading the entire project on every read. The documentation it generates follows the same idea: minimal, organized by topic, and useful for continuing work without reconstructing conversations.',
+    features: [
+      { t: 'Small steps', d: 'A spec.md index plus steps with context, tasks and checks.' },
+      { t: 'Per-step checks', d: 'Every step delivers a verifiable outcome before moving on.' },
+      { t: 'Living docs', d: 'Topic notes in .litespec/docs, Obsidian-compatible.' },
+    ],
+    adoptionKicker: 'Adoption',
+    adoptionTitle: 'Same result, less text.',
+    adoptionText: 'LiteSpec and OpenSpec, which inspired it, solved the same task on tinydb, with a mid-task change of decision.',
+    stats: [
+      { v: 60, p: '−', s: '%', l: 'spec text', n: 'Sonnet · 2,960 → 1,197 words' },
+      { v: 15, p: '−', s: '%', l: 'cost', n: 'Sonnet · USD 1.42 → 1.20' },
+      { v: 12, p: '−', s: '%', l: 'time', n: 'Sonnet · 6m30s → 5m43s' },
+      { v: 57, p: '', s: '/57', l: 'hidden tests', n: 'Same as OpenSpec' },
+    ],
+    adoptionNote: 'A simple, single-task benchmark: treat it as an indication.',
+    adoptionLink: 'Full results and method',
+    installKicker: 'Install',
+    installTitle: 'One executable. No dependencies.',
+    installText: 'Download the package for your system from GitHub Releases, extract it and run it at the root of your project. Works offline, without Go, Node or Python.',
+    installSoon: 'npm · yarn · nix — coming soon',
+    copy: 'Copy',
+    copied: 'Copied',
+    compatKicker: 'Compatibility',
+    compatTitle: 'Works with your agents.',
+    compatText: 'The installer adds the LiteSpec skills to several agents in one run, per project or for all your projects.',
+    workflowKicker: 'Workflow',
+    workflowTitle: 'Four steps, one session.',
+    steps: [
+      { t: 'Explore', d: 'Inspect relevant context and confirm the goal and scope.' },
+      { t: 'Propose', d: 'Prepare spec.md as an index and steps with context, tasks and checks.' },
+      { t: 'Apply', d: 'Execute authorized steps, run required checks and report what remains.' },
+      { t: 'Archive', d: 'Reconcile the spec and living docs with final decisions, then archive.' },
+    ],
+    linksKicker: 'Links',
+    links: [
+      { t: 'GitHub', h: REPO },
+      { t: 'Releases', h: RELEASES },
+      { t: 'Changelog', h: RELEASES },
+      { t: 'MIT License', h: `${REPO}/blob/main/LICENSE` },
+    ],
+  },
+};
+
+export const useT = (lang: Lang) => t[lang];

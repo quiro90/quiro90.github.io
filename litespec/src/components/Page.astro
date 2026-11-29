@@ -1,0 +1,180 @@
+---
+import '../styles/global.css';
+import Diamond from './Diamond.astro';
+import { useT, agents, REPO, LATEST, VERSION, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const otherHref = lang === 'es' ? `${base}/en/` : `${base}/`;
+const canonical = new URL(lang === 'es' ? `${base}/` : `${base}/en/`, Astro.site).href;
+
+const installs = [
+  { id: 'win', label: 'Windows', file: 'windows-amd64.zip', cmd: '& "C:\\tools\\litespec.exe"' },
+  { id: 'mac', label: 'macOS', file: 'darwin-arm64.tar.gz', cmd: '~/bin/litespec' },
+  { id: 'linux', label: 'Linux', file: 'linux-amd64.tar.gz', cmd: '~/bin/litespec' },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={new URL(`${base}/`, Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(`${base}/en/`, Astro.site).href} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0e0b0c" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('ls-theme');
+        const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href={lang === 'es' ? `${base}/` : `${base}/en/`}>
+          <Diamond size={22} /> <span>LiteSpec</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#synopsis">{t.nav.synopsis}</a>
+          <a href="#install">{t.nav.install}</a>
+          <a href="#workflow">{t.nav.workflow}</a>
+          <a href={`${REPO}/releases`} target="_blank" rel="noopener">{t.nav.changelog}</a>
+          <a href={REPO} target="_blank" rel="noopener" class="gh" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a href={otherHref} class="pill" hreflang={lang === 'es' ? 'en' : 'es'}>{lang === 'es' ? 'EN' : 'ES'}</a>
+          <button class="icon-btn" id="theme" type="button" aria-label={t.themeLabel}>
+            <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-gem reveal"><Diamond size={132} class="big" /></div>
+        <p class="badge reveal"><span class="dot"></span>{t.badge} · {VERSION}</p>
+        <h1 class="reveal">LiteSpec</h1>
+        <p class="tagline reveal">{t.taglineA}<br /><span class="accent">{t.taglineB}</span></p>
+        <div class="ctas reveal">
+          <a class="btn primary" href={LATEST} target="_blank" rel="noopener">{t.ctaDownload}</a>
+          <a class="btn ghost" href={REPO} target="_blank" rel="noopener">{t.ctaGithub}</a>
+        </div>
+      </section>
+
+      <section id="synopsis" class="section wrap">
+        <p class="kicker reveal">{t.synopsisKicker}</p>
+        <h2 class="reveal">{t.synopsisTitle}</h2>
+        <p class="lead reveal">{t.synopsisText}</p>
+        <div class="grid3">
+          {t.features.map((f, i) => (
+            <article class="card reveal" style={`--d:${i * 90}ms`}>
+              <span class="card-num">0{i + 1}</span>
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="adoption" class="section wrap">
+        <p class="kicker reveal">{t.adoptionKicker}</p>
+        <h2 class="reveal">{t.adoptionTitle}</h2>
+        <p class="lead reveal">{t.adoptionText}</p>
+        <div class="stats">
+          {t.stats.map((s, i) => (
+            <div class="stat reveal" style={`--d:${i * 90}ms`}>
+              <div class="stat-v">{s.p}<span class="count" data-to={s.v}>{s.v}</span>{s.s}</div>
+              <div class="stat-l">{s.l}</div>
+              <div class="stat-n">{s.n}</div>
+            </div>
+          ))}
+        </div>
+        <p class="note reveal">{t.adoptionNote} <a href={`${REPO}/blob/main/brenchmark/RESULTS.md`} target="_blank" rel="noopener">{t.adoptionLink} →</a></p>
+      </section>
+
+      <section id="install" class="section wrap">
+        <p class="kicker reveal">{t.installKicker}</p>
+        <h2 class="reveal">{t.installTitle}</h2>
+        <p class="lead reveal">{t.installText}</p>
+        <div class="term reveal" data-copy-label={t.copy} data-copied-label={t.copied}>
+          <div class="term-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <div class="tabs" role="tablist">
+              {installs.map((o, i) => (
+                <button type="button" role="tab" class:list={['tab', { active: i === 0 }]} data-tab={o.id} aria-selected={i === 0 ? 'true' : 'false'}>{o.label}</button>
+              ))}
+            </div>
+          </div>
+          {installs.map((o, i) => (
+            <div class="term-body" data-panel={o.id} hidden={i !== 0}>
+              <p class="term-c"># litespec-{VERSION}-{o.file}</p>
+              <div class="term-line">
+                <code><span class="prompt">›</span> {o.cmd}</code>
+                <button type="button" class="copy" data-cmd={o.cmd}>{t.copy}</button>
+              </div>
+              <div class="term-line">
+                <code><span class="prompt">›</span> litespec init --global</code>
+                <button type="button" class="copy" data-cmd="litespec init --global">{t.copy}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="note reveal"><a href={LATEST} target="_blank" rel="noopener">GitHub Releases →</a> <span class="soon">{t.installSoon}</span></p>
+      </section>
+
+      <section id="compat" class="section wrap">
+        <p class="kicker reveal">{t.compatKicker}</p>
+        <h2 class="reveal">{t.compatTitle}</h2>
+        <p class="lead reveal">{t.compatText}</p>
+        <ul class="agents">
+          {agents.map((a, i) => <li class="reveal" style={`--d:${i * 40}ms`}>{a}</li>)}
+        </ul>
+      </section>
+
+      <section id="workflow" class="section wrap">
+        <p class="kicker reveal">{t.workflowKicker}</p>
+        <h2 class="reveal">{t.workflowTitle}</h2>
+        <ol class="flow">
+          {t.steps.map((s, i) => (
+            <li class="flow-step reveal" style={`--d:${i * 120}ms`}>
+              <span class="flow-node"><Diamond size={18} /></span>
+              <h3><span class="flow-i">0{i + 1}</span> {s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="links" class="section wrap">
+        <p class="kicker reveal">{t.linksKicker}</p>
+        <div class="links">
+          {t.links.map((l, i) => (
+            <a class="link reveal" style={`--d:${i * 70}ms`} href={l.h} target="_blank" rel="noopener">{l.t} <span>↗</span></a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <span class="brand small"><Diamond size={16} /> LiteSpec</span>
+      <span>© 2026 Juan Quiroga</span>
+    </footer>
+
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>
