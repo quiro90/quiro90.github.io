@@ -1,0 +1,55 @@
+---
+import Layout from './Layout.astro';
+import Diamond from './Diamond.astro';
+import { useT, REPO, RELEASES, type Lang } from '../i18n';
+import { loadChangelog } from '../changelog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = t.changelog;
+const kinds: Record<string, string> = c.kinds;
+const releases = await loadChangelog(lang);
+const file = lang === 'es' ? 'CHANGELOG.ES.md' : 'CHANGELOG.md';
+const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const date = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? fmt.format(new Date(`${d}T00:00:00Z`)) : d);
+---
+<Layout lang={lang} title={c.title} description={c.description} path="changelog/">
+  <section class="cl-head wrap">
+    <p class="kicker reveal">{c.kicker}</p>
+    <h2 class="reveal">{c.heading}</h2>
+    <p class="lead reveal">{c.lead}</p>
+    <p class="cl-links reveal">
+      <a href={RELEASES} target="_blank" rel="noopener">{c.releases} ↗</a>
+      <a href={`${REPO}/blob/main/${file}`} target="_blank" rel="noopener">{file} ↗</a>
+    </p>
+  </section>
+
+  <section class="cl wrap">
+    {releases ? (
+      <ol class="cl-list">
+        {releases.map((r, i) => (
+          <li class="cl-item reveal" id={`v${r.version}`}>
+            <span class="cl-node"><Diamond size={i === 0 ? 22 : 16} /></span>
+            <header class="cl-meta">
+              <a class="cl-ver" href={`#v${r.version}`}>v{r.version}</a>
+              {i === 0 && <span class="cl-latest">{c.latest}</span>}
+              {r.date && <time datetime={r.date}>{date(r.date)}</time>}
+            </header>
+            {r.notes.map((n) => <p class="cl-note" set:html={n} />)}
+            {r.sections.map((s) => (
+              <div class="cl-group">
+                {s.title && <h3 class:list={['cl-kind', kinds[s.title] ?? 'other']}>{s.title}</h3>}
+                <ul>
+                  {s.items.map((it) => <li set:html={it} />)}
+                </ul>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="note">{c.unavailable} <a href={`${REPO}/blob/main/${file}`} target="_blank" rel="noopener">{c.source} →</a></p>
+    )}
+  </section>
+</Layout>

@@ -5,6 +5,8 @@ export const RELEASES = `${REPO}/releases`;
 export const LATEST = `${REPO}/releases/latest`;
 export const VERSION = 'v0.1.9';
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const agents = [
   'Claude Code', 'Codex', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Gemini CLI', 'Antigravity',
   'Qwen Code', 'Cline', 'Zed', 'Qoder CLI', 'Devin Local', 'MiniMax Code', 'ADE',
@@ -58,11 +60,23 @@ const t = {
       { t: 'Apply', d: 'Ejecuta los pasos autorizados, corre los checks y reporta lo que falta.' },
       { t: 'Archive', d: 'Reconcilia el spec y las docs vivas con las decisiones finales y archiva.' },
     ],
+    changelog: {
+      title: 'Changelog — LiteSpec',
+      description: 'Cambios destacados de cada versión de LiteSpec.',
+      kicker: 'Changelog',
+      heading: 'Qué cambió en cada versión.',
+      lead: 'Las novedades de LiteSpec, de la más reciente a la primera. Los binarios de cada versión están en GitHub Releases.',
+      latest: 'Última',
+      releases: 'Todas las releases',
+      source: 'Ver en GitHub',
+      unavailable: 'No se pudo cargar el changelog en este momento.',
+      kinds: { Agregado: 'added', Cambiado: 'changed', Eliminado: 'removed', Corregido: 'fixed', Obsoleto: 'deprecated', Seguridad: 'security' },
+    },
     linksKicker: 'Links',
     links: [
       { t: 'GitHub', h: REPO },
       { t: 'Releases', h: RELEASES },
-      { t: 'Changelog', h: RELEASES },
+      { t: 'Changelog', h: `${BASE}/changelog/` },
       { t: 'Licencia MIT', h: `${REPO}/blob/main/LICENSE` },
     ],
   },
@@ -113,11 +127,23 @@ const t = {
       { t: 'Apply', d: 'Execute authorized steps, run required checks and report what remains.' },
       { t: 'Archive', d: 'Reconcile the spec and living docs with final decisions, then archive.' },
     ],
+    changelog: {
+      title: 'Changelog — LiteSpec',
+      description: 'Notable changes in each LiteSpec version.',
+      kicker: 'Changelog',
+      heading: 'What changed in each version.',
+      lead: 'What is new in LiteSpec, from the latest version to the first. Binaries for each version are on GitHub Releases.',
+      latest: 'Latest',
+      releases: 'All releases',
+      source: 'View on GitHub',
+      unavailable: 'The changelog could not be loaded right now.',
+      kinds: { Added: 'added', Changed: 'changed', Removed: 'removed', Fixed: 'fixed', Deprecated: 'deprecated', Security: 'security' },
+    },
     linksKicker: 'Links',
     links: [
       { t: 'GitHub', h: REPO },
       { t: 'Releases', h: RELEASES },
-      { t: 'Changelog', h: RELEASES },
+      { t: 'Changelog', h: `${BASE}/en/changelog/` },
       { t: 'MIT License', h: `${REPO}/blob/main/LICENSE` },
     ],
   },
