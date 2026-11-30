@@ -1,12 +1,18 @@
-# sites
+# quiro90.github.io
 
-Static sites for my projects, published with GitHub Pages.
+Sites for my projects, published with GitHub Pages.
 
 | Folder | URL |
 |---|---|
-| `litespec/` | https://quiro90.github.io/sites/litespec/ |
+| `home/` | https://quiro90.github.io/ |
+| `litespec/` | https://quiro90.github.io/litespec/ |
 
-Each top-level folder with a `package.json` is built by `.github/workflows/deploy.yml` and published at `/sites/<folder>/`. To add a site, create its folder with `build` script output in `dist/` and set its base path to `/sites/<folder>`.
+`.github/workflows/deploy.yml` publishes on every push to `main`:
+
+- `home/` is plain static HTML, copied to the root.
+- Each other top-level folder with a `package.json` is built (`npm ci && npm run build`, output in `dist/`) and published at `/<folder>/`.
+
+To add a site, create its folder, set its base path to `/<folder>` and add a card for it in `home/index.html`.
 
 ## Local
 

@@ -24,12 +24,14 @@ jobs:
         with:
           node-version: 22
 
+      # home/ is static and goes to the root: https://quiro90.github.io/
       # Each top-level folder with a package.json is one site,
-      # published at https://quiro90.github.io/sites/<folder>/
+      # published at https://quiro90.github.io/<folder>/
       - name: Build every site
         run: |
           set -euo pipefail
           mkdir -p _site
+          cp -r home/. _site/
           for pkg in */package.json; do
             dir="$(dirname "$pkg")"
             echo "::group::Building $dir"
