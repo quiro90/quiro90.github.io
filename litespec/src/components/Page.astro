@@ -10,7 +10,7 @@ const t = useT(lang);
 const installs = [
   { id: 'win', label: 'Windows', file: 'windows-amd64.zip', commands: ['.\\litespec.exe'] },
   { id: 'mac', label: 'macOS', file: 'darwin-arm64.tar.gz', commands: ['./litespec'] },
-  { id: 'linux', label: 'Linux', file: 'linux-amd64.tar.gz', commands: ['chmod +x ./litespec', './litespec'] },
+  { id: 'linux', label: 'Linux', file: 'linux-amd64.tar.gz', commands: ['chmod +x ./litespec && ./litespec'] },
 ];
 ---
 <Layout lang={lang} title={t.title} description={t.description}>
