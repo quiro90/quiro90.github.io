@@ -8,9 +8,9 @@ const { lang } = Astro.props;
 const t = useT(lang);
 
 const installs = [
-  { id: 'win', label: 'Windows', file: 'windows-amd64.zip', cmd: '& "C:\\tools\\litespec.exe"' },
-  { id: 'mac', label: 'macOS', file: 'darwin-arm64.tar.gz', cmd: '~/bin/litespec' },
-  { id: 'linux', label: 'Linux', file: 'linux-amd64.tar.gz', cmd: '~/bin/litespec' },
+  { id: 'win', label: 'Windows', file: 'windows-amd64.zip', commands: ['.\\litespec.exe'] },
+  { id: 'mac', label: 'macOS', file: 'darwin-arm64.tar.gz', commands: ['./litespec'] },
+  { id: 'linux', label: 'Linux', file: 'linux-amd64.tar.gz', commands: ['chmod +x ./litespec', './litespec'] },
 ];
 ---
 <Layout lang={lang} title={t.title} description={t.description}>
@@ -86,15 +86,13 @@ const installs = [
         </div>
         {installs.map((o, i) => (
           <div class="term-body" data-panel={o.id} hidden={i !== 0}>
-            <p class="term-c"># litespec-{VERSION}-{o.file}</p>
-            <div class="term-line">
-              <code><span class="prompt">›</span> {o.cmd}</code>
-              <button type="button" class="copy" data-cmd={o.cmd}>{t.copy}</button>
-            </div>
-            <div class="term-line">
-              <code><span class="prompt">›</span> litespec init --global</code>
-              <button type="button" class="copy" data-cmd="litespec init --global">{t.copy}</button>
-            </div>
+            <p class="term-c"># {t.extract} litespec-{VERSION}-{o.file}</p>
+            {o.commands.map((cmd) => (
+              <div class="term-line">
+                <code><span class="prompt">›</span> {cmd}</code>
+                <button type="button" class="copy" data-cmd={cmd}>{t.copy}</button>
+              </div>
+            ))}
           </div>
         ))}
       </div>
