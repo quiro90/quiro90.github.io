@@ -25,21 +25,6 @@ const installs = [
       </div>
     </section>
 
-    <section id="synopsis" class="section wrap">
-      <p class="kicker reveal">{t.synopsisKicker}</p>
-      <h2 class="reveal">{t.synopsisTitle}</h2>
-      <p class="lead reveal">{t.synopsisText}</p>
-      <div class="grid3">
-        {t.features.map((f, i) => (
-          <article class="card reveal" style={`--d:${i * 90}ms`}>
-            <span class="card-num">0{i + 1}</span>
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <section id="workflow" class="section wrap">
       <p class="kicker reveal">{t.workflowKicker}</p>
       <h2 class="reveal">{t.workflowTitle}</h2>
@@ -53,6 +38,21 @@ const installs = [
         ))}
       </ol>
       <p class="note reveal">{t.workflowNote}</p>
+    </section>
+
+    <section id="synopsis" class="section wrap">
+      <p class="kicker reveal">{t.synopsisKicker}</p>
+      <h2 class="reveal">{t.synopsisTitle}</h2>
+      <p class="lead reveal">{t.synopsisText}</p>
+      <div class="grid3">
+        {t.features.map((f, i) => (
+          <article class="card reveal" style={`--d:${i * 90}ms`}>
+            <span class="card-num">0{i + 1}</span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section id="adoption" class="section wrap">

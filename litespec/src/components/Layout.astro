@@ -51,8 +51,8 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
           <Diamond size={22} /> <span>LiteSpec</span>
         </a>
         <nav class="nav-links">
-          <a href={section('synopsis')}>{t.nav.synopsis}</a>
           <a href={section('workflow')}>{t.nav.workflow}</a>
+          <a href={section('synopsis')}>{t.nav.synopsis}</a>
           <a href={section('install')}>{t.nav.install}</a>
           <a href={`${home}changelog/`} aria-current={path === 'changelog/' ? 'page' : undefined}>{t.nav.changelog}</a>
           <a href={REPO} target="_blank" rel="noopener" class="gh" aria-label="GitHub">
