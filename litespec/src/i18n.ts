@@ -3,13 +3,13 @@ export type Lang = 'es' | 'en';
 export const REPO = 'https://github.com/quiro90/liteSpec';
 export const RELEASES = `${REPO}/releases`;
 export const LATEST = `${REPO}/releases/latest`;
-export const VERSION = 'v0.1.9';
+export const VERSION = 'v0.1.10';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const agents = [
   'Claude Code', 'Codex', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Gemini CLI', 'Antigravity',
-  'Qwen Code', 'Cline', 'Zed', 'Qoder CLI', 'Devin Local', 'MiniMax Code', 'ADE',
+  'Qwen Code', 'Cline', 'Zed', 'Qoder CLI', 'Devin Local', 'MiniMax Code', 'DAEX', 'Pi',
 ];
 
 const t = {
