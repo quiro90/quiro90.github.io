@@ -1,0 +1,394 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const managerAgents = [
+  'Codex', 'Claude Code', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Qoder CLI',
+  'Gemini CLI', 'Antigravity', 'Qwen Code', 'Cline', 'Devin Local', 'DAEX',
+  'Zed', 'Pi', 'MiniMax Code',
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unicorn — A little magic</title>
+<link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
+<link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<Header />
+<main>
+<section class="hero" id="home">
+<div class="wrap">
+<div>
+<div class="kicker" data-es="Un motor de contexto para agentes de IA" data-en="A context engine for AI agents">Un motor de contexto para agentes de IA</div>
+<h1 class="wordmark">Unicorn<i>.</i>
+</h1>
+<div class="tagline">
+<em data-es="Un poco de magia." data-en="A little magic.">Un poco de magia.</em>
+<br>
+<span data-es="Más contexto. Menos ruido. Menor costo." data-en="More context. Less noise. Lower costs.">Más contexto. Menos ruido. Menor costo.</span>
+</div>
+<p data-es="Tus agentes encuentran lo que importa en tus archivos, en la web y en lo que hablaron." data-en="Your agents find what matters in your files, on the web and in your conversations.">Tus agentes encuentran lo que importa en tus archivos, en la web y en lo que hablaron.</p>
+<div class="buttons">
+<a class="primary" href="#problem" data-es="Conocé Unicorn →" data-en="Meet Unicorn →">Conocé Unicorn →</a>
+<a class="secondary download-button" href="https://github.com/quiro90/unicorn/releases">
+  <span data-es="Descargar" data-en="Download">Descargar</span>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
+</a>
+</div>
+</div>
+<div class="hero-art">
+<svg class="magic-wind" viewBox="0 0 500 500" aria-hidden="true">
+<path d="M40 315 C-20 210 110 125 258 145 S525 253 452 324" stroke="#b6ebdf" stroke-width="3"/>
+<path d="M47 366 C-11 306 155 350 276 280 S495 126 466 91" stroke="#d8c7f5" stroke-width="3"/>
+<path d="M53 407 C112 450 344 446 442 354" stroke="#f5d6aa" stroke-width="2.5"/>
+</svg>
+<span class="twinkle t1" aria-hidden="true">✦</span>
+<span class="twinkle t2" aria-hidden="true">✧</span>
+<span class="twinkle t3" aria-hidden="true">✦</span>
+<span class="twinkle t4" aria-hidden="true">✧</span>
+<span class="twinkle t5" aria-hidden="true">✦</span>
+<span class="twinkle t6" aria-hidden="true">✧</span>
+<img class="illustration" src={import.meta.env.BASE_URL + 'unicorn.pet.stand.png'} alt="">
+</div>
+</div>
+<a class="hint" href="#problem">
+<span data-es="DESCUBRÍ LA MAGIA" data-en="DISCOVER THE MAGIC">DESCUBRÍ LA MAGIA</span>
+<b>↓</b>
+</a>
+</section>
+<section class="problem" id="problem">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="01 · El problema" data-en="01 · The problem">01 · El problema</div>
+<h2>
+<span data-es="Tu IA es brillante." data-en="Your AI is brilliant.">Tu IA es brillante.</span> <em data-es="Pero no lo sabe todo." data-en="But it doesn't know everything.">Pero no lo sabe todo.</em>
+</h2>
+<p data-es="Información desactualizada, archivos enormes y búsquedas repetidas. Encontrar la respuesta correcta no debería ser tan complicado." data-en="Outdated information, huge files and repeated searches. Finding the right answer shouldn't be so complicated.">Información desactualizada, archivos enormes y búsquedas repetidas. Encontrar la respuesta correcta no debería ser tan complicado.</p>
+</div>
+<div class="stage">
+<div class="panel">
+<div class="panelhead">
+<i class="dot">
+</i>
+<i class="dot">
+</i>
+<i class="dot">
+</i>
+<small>AI agent</small>
+</div>
+<div class="bubble">
+<span data-es="¿Dónde configuramos el tiempo de espera?" data-en="Where do we configure the timeout?">¿Dónde configuramos el tiempo de espera?</span>
+</div>
+<div class="bubble ai" data-es="Buscando… leyendo… buscando otra vez…" data-en="Searching… reading… searching again…">Buscando… leyendo… buscando otra vez…</div>
+<div class="bubble bad" data-es="Hmm… quizás esta documentación sea antigua." data-en="Hmm… this documentation may be outdated.">Hmm… quizás esta documentación sea antigua.</div>
+</div>
+<div class="floatnote one">⌕ grep · grep · grep</div>
+<div class="floatnote two" data-es="☁ Demasiado ruido" data-en="☁ Too much noise">☁ Demasiado ruido</div>
+</div>
+</div>
+</section>
+<section class="magic" id="magic">
+<svg class="rainbow" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke-width="24">
+<path d="M-100 510 Q600 -310 1300 510" stroke="#dfb4f2"/>
+<path d="M-100 540 Q600 -280 1300 540" stroke="#a3e2da"/>
+<path d="M-100 570 Q600 -250 1300 570" stroke="#fbe3a2"/>
+<path d="M-100 600 Q600 -220 1300 600" stroke="#f5b7cf"/>
+</g>
+</svg>
+<span class="spark s1">✧</span>
+<span class="spark s2">✦</span>
+<span class="spark s3">✧</span>
+<div class="center reveal">
+<img class="mascot-small" src={import.meta.env.BASE_URL + 'unicorn.pet.pc.png'} alt="">
+<div class="solution-detail"><div class="solution-copy">
+<div class="kicker" data-es="02 · La solución" data-en="02 · The solution">02 · La solución</div>
+<h2 data-es="Unicorn ordena y encuentra lo importante." data-en="Unicorn sorts the results and finds what matters.">Unicorn ordena y encuentra lo importante.</h2>
+<p data-es="Cuando tu agente hace una consulta, Unicorn examina las coincidencias y le muestra primero las más relevantes." data-en="When your agent runs a search, Unicorn reviews the matches and shows the most relevant ones first.">Cuando tu agente hace una consulta, Unicorn examina las coincidencias y le muestra primero las más relevantes.</p>
+</div>
+<div class="panel">
+<div class="panelhead">
+<span class="badge">✦ Relevance</span>
+<small data-es="Ejemplo ilustrativo" data-en="Illustrative example">Ejemplo ilustrativo</small>
+</div>
+<div class="rankline">
+<span data-es="Documentación oficial" data-en="Official documentation">Documentación oficial</span>
+<div class="score">
+<i style="width:96%">
+</i>
+</div>
+<small>0.96</small>
+</div>
+<div class="rankline">
+<span data-es="Fragmento de código" data-en="Code snippet">Fragmento de código</span>
+<div class="score">
+<i style="width:87%">
+</i>
+</div>
+<small>0.87</small>
+</div>
+<div class="rankline">
+<span data-es="Referencia alternativa" data-en="Alternative reference">Referencia alternativa</span>
+<div class="score">
+<i style="width:74%">
+</i>
+</div>
+<small>0.74</small>
+</div>
+<div class="rankline discard">
+<span data-es="Contenido duplicado" data-en="Duplicate content">Contenido duplicado</span>
+<small>✕</small>
+</div>
+<div class="rankline discard">
+<span data-es="Resultado irrelevante" data-en="Irrelevant result">Resultado irrelevante</span>
+<small>✕</small>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="hooks" id="hooks">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="03 · Integración" data-en="03 · Integration">03 · Integración</div>
+<h2>
+<span data-es="Más relevancia," data-en="More relevance,">Más relevancia,</span> <em data-es="menos ruido." data-en="less noise.">menos ruido.</em>
+</h2>
+<p><span data-es="Tu agente sigue usando sus comandos habituales." data-en="Your agent keeps using its usual commands.">Tu agente sigue usando sus comandos habituales.</span> <button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="native-info" data-dialog="native-info"><span data-es="En los clientes compatibles, Unicorn los adapta automáticamente mediante hooks" data-en="On supported clients, Unicorn automatically adapts them using hooks">En los clientes compatibles, Unicorn los adapta automáticamente mediante hooks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></button>.</p>
+</div>
+<div class="stage">
+<div class="pipeline">
+<div class="node" data-es="Tu agente de IA" data-en="Your AI agent">Tu agente de IA</div>
+<div class="arrow">↓</div>
+<div class="node active">✦ Unicorn <small data-es="Hook / CLI" data-en="Hook / CLI">Hook / CLI</small>
+</div>
+<div class="arrow">↓</div>
+<div class="node" data-es="Búsqueda mejorada" data-en="Enhanced search">Búsqueda mejorada</div>
+</div>
+</div>
+</div>
+</section>
+<section class="manager" id="manager">
+  <div class="manager-content reveal">
+    <div class="wrap">
+      <div>
+        <div class="kicker" data-es="04 · Fácil, sin complicaciones" data-en="04 · Setup made simple">04 · Fácil, sin complicaciones</div>
+        <h2><span data-es="Todo desde" data-en="Manage it all with">Todo desde</span> <em>Unicorn Manager.</em></h2>
+        <p data-es="Elegí qué agentes conectar, agregá las claves API de tus proveedores y decidí si querés activar la memoria de sesiones." data-en="Choose which agents to connect, add your providers’ API keys and decide whether to enable session memory.">Elegí qué agentes conectar, agregá las claves API de tus proveedores y decidí si querés activar la memoria de sesiones.</p>
+        <p data-es="Lo configurás una vez y Unicorn queda listo cada vez que abrís tu agente. Si después querés cambiar algo, lo tenés todo en el mismo lugar." data-en="Set it up once and Unicorn is ready whenever you open your agent. If you change your mind later, all your settings are in one place.">Lo configurás una vez y Unicorn queda listo cada vez que abrís tu agente. Si después querés cambiar algo, lo tenés todo en el mismo lugar.</p>
+      </div>
+      <div class="manager-window" aria-hidden="true">
+        <div class="manager-titlebar"><img src={import.meta.env.BASE_URL + 'unicorn.logo.png'} alt="" width="34" height="34"> Unicorn Manager <span>···</span></div>
+        <div class="manager-pane">
+          <div class="manager-rail"><i></i><i></i><i></i></div>
+          <div class="manager-settings">
+            <strong data-es="Mis agentes" data-en="My agents">Mis agentes</strong>
+            <div>Codex <i class="manager-switch enabled"></i></div>
+            <div>Claude Code <i class="manager-switch enabled"></i></div>
+            <div>Gemini CLI <i class="manager-switch"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="manager-compat">
+      <h3 data-es="Agentes compatibles" data-en="Supported agents">Agentes compatibles</h3>
+      <ul>{managerAgents.map(agent => <li>{agent}</li>)}</ul>
+      <p data-es="Y la lista sigue creciendo…" data-en="And the list keeps growing…">Y la lista sigue creciendo…</p>
+    </div>
+  </div>
+</section>
+<section class="choice" id="choice">
+<div class="wrap reveal">
+<div>
+<img class="illustration" src={import.meta.env.BASE_URL + 'unicorn.pet.agent.png'} alt="">
+</div>
+<div>
+<div class="kicker" data-es="05 · Fuentes externas" data-en="05 · External sources">05 · Fuentes externas</div>
+<h2>
+<span data-es="Tu IA. Tus fuentes." data-en="Your AI. Your sources.">Tu IA. Tus fuentes.</span>
+<br>
+<em>
+<span data-es="Tus reglas." data-en="Your rules.">Tus reglas.</span>
+</em>
+</h2>
+<p><span data-es="El motor de Unicorn busca y lee contenido de internet cuando hace falta. Podés" data-en="Unicorn searches and reads web content when needed. You can">El motor de Unicorn busca y lee contenido de internet cuando hace falta. Podés</span> <button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="web-info" data-dialog="web-info"><span data-es="conectar proveedores para ampliar tus búsquedas" data-en="connect providers to expand your searches">conectar proveedores para ampliar tus búsquedas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button> <span data-es="y recibir respuestas más directas." data-en="and get more direct answers.">y recibir respuestas más directas.</span></p>
+<div class="provider-groups">
+<div class="provider-group">
+<div class="provider-label">
+<span data-es="Fuentes sin clave" data-en="Sources without keys">Fuentes sin clave</span>
+</div>
+<div class="providers">
+<span>DuckDuckGo</span>
+<span>Wikipedia</span>
+<span>Stack Overflow</span>
+<span>Hacker News</span>
+</div>
+</div>
+<div class="provider-group">
+<div class="provider-label">
+<span data-es="Motores con clave" data-en="Search APIs">Motores con clave</span>
+</div>
+<div class="providers">
+<span>Brave Search</span>
+<span>Tavily</span>
+<span>Exa</span>
+<span>Perplexity Search</span>
+</div>
+</div>
+<div class="provider-group">
+<div class="provider-label">
+<span data-es="Respuestas con fuentes" data-en="Answers with citations">Respuestas con fuentes</span>
+</div>
+<div class="providers">
+<span>Brave Answers</span>
+<span>Google Gemini</span>
+<span>Perplexity</span>
+<span>OpenAI</span>
+<span>Grok</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="world" id="memory">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="06 · Memoria entre agentes" data-en="06 · Memory across agents">06 · Memoria entre agentes</div>
+<h2>
+<span data-es="¿En qué habíamos quedado?" data-en="Where did we leave off?">¿En qué habíamos quedado?</span>
+</h2>
+<p><button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="memory-info" data-dialog="memory-info"><span data-es="Si activás la memoria de sesiones" data-en="If you enable session memory">Si activás la memoria de sesiones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.8-1A4 4 0 0 0 3 10a4 4 0 0 0 0 7 4 4 0 0 0 9 1V5Zm0 0a3 3 0 0 1 5.8-1A4 4 0 0 1 21 10a4 4 0 0 1 0 7 4 4 0 0 1-9 1M7 8c0 2-1 3-3 3m13-3c0 2 1 3 3 3M8 16c2 0 4-2 4-4"/></svg></button><span data-es=", un modelo local prepara notas en segundo plano. Empieza por las conversaciones recientes y después recupera las anteriores." data-en=", a local model prepares notes in the background, starting with recent conversations and then working back through older ones.">, un modelo local prepara notas en segundo plano. Empieza por las conversaciones recientes y después recupera las anteriores.</span></p>
+<p data-es="Con unicorn recall, tu agente consulta las memorias al instante, sin arrancar el modelo. La memoria de archivos está siempre activa y relaciona los archivos que usás juntos. Si el proyecto usa Git, también tiene en cuenta qué archivos suelen cambiar juntos." data-en="With unicorn recall, your agent can look up memories instantly without starting the model. File memory is always active and links files you use together. If the project uses Git, it also considers which files tend to change together.">Con unicorn recall, tu agente consulta las memorias al instante, sin arrancar el modelo. La memoria de archivos está siempre activa y relaciona los archivos que usás juntos. Si el proyecto usa Git, también tiene en cuenta qué archivos suelen cambiar juntos.</p>
+</div>
+<img class="illustration" src={import.meta.env.BASE_URL + 'unicorn.pet.read.png'} alt="">
+</div>
+</section>
+<section class="speed" id="speed">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="07 · Un toque de magia" data-en="07 · A touch of magic">07 · Un toque de magia</div>
+<h2 data-es="Todo en cuestión de segundos." data-en="It takes just seconds.">Todo en cuestión de segundos.</h2>
+<p data-es="Durante la consulta, Unicorn combina algoritmos de búsqueda y redes neuronales para reconocer coincidencias por su significado." data-en="During a search, Unicorn combines search algorithms and neural networks to identify matches by meaning.">Durante la consulta, Unicorn combina algoritmos de búsqueda y redes neuronales para reconocer coincidencias por su significado.</p>
+<p data-es="Si activás la memoria de sesiones, resumir el historial por primera vez puede llevar más tiempo. Después, Unicorn procesa las conversaciones nuevas cuando tu equipo tiene poca actividad." data-en="If you enable session memory, summarizing your history for the first time can take longer. After that, Unicorn processes new conversations when your computer is idle.">Si activás la memoria de sesiones, resumir el historial por primera vez puede llevar más tiempo. Después, Unicorn procesa las conversaciones nuevas cuando tu equipo tiene poca actividad.</p>
+</div>
+<img class="illustration" src={import.meta.env.BASE_URL + 'unicorn.pet.magic.png'} alt="">
+</div>
+</section>
+<section class="download" id="demo">
+<div class="center reveal">
+<h2>
+<span data-es="Conocé más de Unicorn." data-en="Get to know Unicorn.">Conocé más de Unicorn.</span>
+</h2>
+<div class="terminal-wrap terminal">
+<div class="terminal-head">
+<i class="term-dot">
+</i>
+<i class="term-dot">
+</i>
+<i class="term-dot">
+</i>
+<span class="terminal-title">UNICORN</span>
+</div>
+<div class="terminal-body">
+<div class="tabs">
+<button data-example="0" aria-pressed="true">
+<span data-es="Código" data-en="Code">Código</span>
+</button>
+<button data-example="1" aria-pressed="false">
+<span data-es="Web" data-en="Web">Web</span>
+</button>
+<button data-example="2" aria-pressed="false">
+<span data-es="Memoria" data-en="Memory">Memoria</span>
+</button>
+</div>
+<img class="pixel-unicorn" src={import.meta.env.BASE_URL + 'unicorn.pet.png'} alt="">
+<p class="pet-aside" id="pet-aside"></p>
+<div class="example" style="width:100%">
+<code class="term-prompt" style="display:block">$ unicorn rg 'connect_timeout: Duration::' -g net.rs</code>
+<div class="term-phrase">
+<pre>-- high relevance (1 of 1 match in 1 file):
+[1] crates/unicorn-core/src/sources/net.rs:132-146 Policy::new
+…
+137:            connect_timeout: Duration::from_secs(3).min(limits.timeout),</pre>
+</div>
+</div>
+<div class="example" style="width:100%" hidden>
+<code class="term-prompt" style="display:block">$ unicorn web &quot;Astro build&quot;</code>
+<div class="term-phrase">
+<pre data-es="Astro genera el sitio estático en dist/.
+Fuente: docs.astro.build" data-en="Astro generates the static site in dist/.
+Source: docs.astro.build">Astro genera el sitio estático en dist/.
+Fuente: docs.astro.build</pre>
+</div>
+</div>
+<div class="example" style="width:100%" hidden>
+<code class="term-prompt" style="display:block">$ unicorn recall "connect_timeout" --since 7d</code>
+<div class="term-phrase">
+<pre data-es="Conexiones web · Acordamos esperar hasta 3 segundos para conectar." data-en="Web connections · We agreed to wait up to 3 seconds to connect.">Conexiones web · Acordamos esperar hasta 3 segundos para conectar.</pre>
+</div>
+<small class="example-note" data-es="Para probar este comando, activá la memoria de sesiones en Unicorn Manager. Verás resultados si hay notas sobre ese tema de los últimos siete días." data-en="To try this command, enable session memory in Unicorn Manager. Results appear if there are notes on this topic from the last seven days.">Para probar este comando, activá la memoria de sesiones en Unicorn Manager. Verás resultados si hay notas sobre ese tema de los últimos siete días.</small>
+</div>
+</div>
+</div>
+<div class="buttons download-actions">
+  <a class="secondary download-button" href="https://github.com/quiro90/unicorn/releases">
+    <span data-es="Descargar" data-en="Download">Descargar</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
+  </a>
+</div>
+</div>
+</section>
+</main>
+<Footer />
+<dialog class="tech-dialog" id="native-info" aria-labelledby="native-info-title">
+<div class="tech-dialog-inner">
+<button class="tech-close" type="button" aria-label="Cerrar" data-close>×</button>
+<div class="tech-symbol">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="14" rx="3"/>
+<path d="m7 9 3 3-3 3m6 0h4"/>
+</svg>
+</div>
+<h3 id="native-info-title" data-es="Comandos nativos · Sin complicaciones" data-en="Native commands · No extra complexity">Comandos nativos · Sin complicaciones</h3>
+<p data-es="Unicorn aprovecha comandos habituales del sistema, como ls, find y grep. Tu IA casi no tiene que aprender nada nuevo: Unicorn ejecuta la búsqueda, lee sus resultados y selecciona el contexto relevante antes de devolvérselo." data-en="Unicorn uses familiar system commands such as ls, find and grep. Your AI barely needs to learn anything new: Unicorn runs the search, reads its results and selects relevant context before returning it.">Unicorn aprovecha comandos habituales del sistema, como ls, find y grep. Tu IA casi no tiene que aprender nada nuevo: Unicorn ejecuta la búsqueda, lee sus resultados y selecciona el contexto relevante antes de devolvérselo.</p>
+</div>
+</dialog>
+<dialog class="tech-dialog" id="web-info" aria-labelledby="web-info-title">
+<div class="tech-dialog-inner">
+<button class="tech-close" type="button" aria-label="Cerrar" data-close>×</button>
+<div class="tech-symbol">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<ellipse cx="12" cy="12" rx="4" ry="9"/>
+<path d="M3 12h18"/>
+</svg>
+</div>
+<h3 id="web-info-title" data-es="Proveedores de búsqueda y de respuestas" data-en="Search and answer providers">Proveedores de búsqueda y de respuestas</h3>
+<p data-es="Hay dos tipos de servicios. Los motores de búsqueda encuentran páginas y las API inteligentes preparan respuestas con fuentes. Las opciones gratuitas y de pago dependen de las condiciones de cada proveedor." data-en="There are two types of service. Search engines find pages, and intelligent APIs produce answers with sources. Free and paid options depend on each provider’s terms.">Hay dos tipos de servicios. Los motores de búsqueda encuentran páginas y las API inteligentes preparan respuestas con fuentes. Las opciones gratuitas y de pago dependen de las condiciones de cada proveedor.</p>
+</div>
+</dialog>
+<dialog class="tech-dialog" id="memory-info" aria-labelledby="memory-info-title">
+<div class="tech-dialog-inner">
+<button class="tech-close" type="button" aria-label="Cerrar" data-close>×</button>
+<div class="tech-symbol">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5a3 3 0 0 0-5.8-1A4 4 0 0 0 3 10a4 4 0 0 0 0 7 4 4 0 0 0 9 1V5Zm0 0a3 3 0 0 1 5.8-1A4 4 0 0 1 21 10a4 4 0 0 1 0 7 4 4 0 0 1-9 1M7 8c0 2-1 3-3 3m13-3c0 2 1 3 3 3M8 16c2 0 4-2 4-4"/>
+</svg>
+</div>
+<h3 id="memory-info-title" data-es="Memoria local de sesiones" data-en="Local session memory">Memoria local de sesiones</h3>
+<p data-es="Podés activarla en unos pocos clics desde Unicorn Manager. El Manager descarga llama.cpp y Gemma 4, el modelo que toma las notas en tu equipo. La descarga puede tardar. Después, Unicorn prepara las notas en segundo plano cuando hay recursos disponibles y el equipo tiene poca actividad." data-en="Enable it in a few clicks in Unicorn Manager. The Manager downloads llama.cpp and Gemma 4, the model that takes notes on your computer. The download may take a while. Unicorn then prepares notes in the background when resources are available and the computer is quiet.">Podés activarla en unos pocos clics desde Unicorn Manager. El Manager descarga llama.cpp y Gemma 4, el modelo que toma las notas en tu equipo. La descarga puede tardar. Después, Unicorn prepara las notas en segundo plano cuando hay recursos disponibles y el equipo tiene poca actividad.</p>
+</div>
+</dialog>
+<div class="cloud-field" id="cloud-field" aria-hidden="true">
+</div>
+<script is:inline defer src={import.meta.env.BASE_URL + 'site.js'}>
+</script>
+</body>
+</html>

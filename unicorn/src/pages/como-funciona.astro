@@ -1,0 +1,164 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const overview = [
+  {
+    title: ['Encontrar por palabras', 'Find by keyword'],
+    text: ['La búsqueda léxica reúne los fragmentos candidatos. BM25F les da más peso a los términos poco frecuentes y tiene en cuenta dónde aparecen. En una función, por ejemplo, una coincidencia en el nombre pesa más que en el cuerpo.', 'Lexical search gathers candidate passages. BM25F gives rare terms more weight and takes their location into account. In a function, for example, a match in the name carries more weight than one in the body.'],
+  },
+  {
+    title: ['Comparar por significado', 'Compare by meaning'],
+    text: ['Cuando la consulta expresa una idea, Unicorn compara la consulta y los mejores candidatos con embeddings locales. Un embedding representa un texto como un vector de números. La similitud coseno mide si dos vectores apuntan en direcciones parecidas, incluso cuando los textos usan palabras distintas.', 'For a conceptual query, Unicorn compares the query and the top candidates using local embeddings. An embedding represents a piece of text as a vector of numbers. Cosine similarity measures whether two vectors point in similar directions, even when the texts use different words.'],
+  },
+  {
+    title: ['Combinar los resultados', 'Combine the rankings'],
+    text: ['Reciprocal Rank Fusion (RRF) combina los puestos de cada fragmento en las listas léxica y semántica. Un pasaje bien situado en ambas gana prioridad. Unicorn entrega primero los fragmentos más relevantes que caben en el presupuesto de salida.', 'Reciprocal Rank Fusion (RRF) combines each passage’s position in the lexical and semantic lists. A passage near the top of both gains priority. Unicorn returns the most relevant passages that fit the output budget first.'],
+  },
+];
+
+const routes = [
+  {
+    id: 'codigo', name: ['Código', 'Code'], title: ['De una coincidencia a su función.', 'From a match to its function.'],
+    intro: ['Con rg o grep, el patrón decide qué líneas coinciden. Después, Unicorn decide qué contexto mostrar primero.', 'With rg or grep, the pattern determines which lines match. Unicorn then decides which context to show first.'],
+    cmd: 'unicorn rg timeout src/',
+    steps: [
+      ['Encontrar', 'Match', 'rg busca el patrón dentro de la ruta indicada. Admite expresiones regulares y, con -F, texto literal. En este ejemplo, timeout coincide tanto en la función como en el comentario. El orden de relevancia se calcula después.', 'rg searches for the pattern within the specified path. It accepts regular expressions and, with -F, literal text. Here timeout matches both the function and the comment. Relevance is calculated afterwards.', 'src/client.py:8   def fetch(url, timeout=30):\nsrc/client.py:9       return get(url, timeout=timeout)\nsrc/test.py:21    # timeout'],
+      ['Agrupar', 'Group', 'En los lenguajes compatibles, Tree-sitter reconoce las definiciones. Así, dos líneas de la misma función pueden viajar juntas con su ruta y su nombre.', 'For supported languages, Tree-sitter identifies definitions. Two lines in the same function can then travel together with their path and function name.', 'src/client.py:8–9  fetch\n  def fetch(url, timeout=30):\n      return get(url, timeout=timeout)'],
+      ['Ordenar', 'Rank', 'BM25F pondera dónde aparece el término. Una coincidencia en la firma pesa más que una mención en el cuerpo. Los bloques mejor puntuados entran primero en el presupuesto de salida.', 'BM25F weighs where the term appears. A match in a signature carries more weight than a mention in the body. The highest-scoring blocks get the first share of the output budget.', '1   src/client.py   fetch(url, timeout=30)\n2   src/test.py     # timeout'],
+    ],
+    note: ['¿Y el significado? Si agregás --words con al menos dos palabras conceptuales, Blink puede comparar los mejores candidatos por similitud. Usa un modelo para código y otro multilingüe para prosa.', 'What about meaning? Add at least two conceptual words with --words and Blink can compare the top candidates by similarity. It uses one model for code and a multilingual one for prose.'],
+  },
+  {
+    id: 'rutas', name: ['Rutas', 'Paths'], title: ['Primero, un mapa de la carpeta.', 'First, a map of the folder.'],
+    intro: ['Con ls, el agente explora la estructura de cualquier carpeta. El listado se obtiene de las entradas del sistema de archivos. Para elegir una ruta por su nombre o recorrer subcarpetas alcanza con esa información.', 'With ls, the agent explores the structure of any folder. The listing comes from filesystem entries. Those names and paths are enough to choose a file or explore a subfolder.'],
+    cmd: 'unicorn ls src/',
+    steps: [
+      ['Listar', 'List', 'Por defecto, ls recorre un nivel de la carpeta indicada. La opción -a incluye las entradas ocultas.', 'By default, ls walks one level of the given directory. The -a option includes hidden entries.', 'src/\n  client.py\n  net/\n  test.py'],
+      ['Ampliar', 'Go deeper', 'Si el agente necesita ver qué contiene una subcarpeta, puede pedir un recorrido recursivo con -R.', 'If the agent needs to see inside subfolders, it can request a recursive walk with -R.', '$ unicorn ls -R src/\nsrc/client.py\nsrc/net/\nsrc/net/retry.py\nsrc/test.py'],
+      ['Abrir', 'Open', 'Con la ruta elegida, cat permite leer solo un tramo. El agente controla cuánto contexto trae a la conversación.', 'Once it has a path, the agent can use cat to read a line range and control how much context enters the conversation.', '$ unicorn cat src/net/retry.py:8-9\n8  def backoff(attempt):\n9      return 2 ** attempt'],
+    ],
+  },
+  {
+    id: 'documentos', name: ['Documentos', 'Documents'], title: ['Del documento al pasaje.', 'From document to passage.'],
+    intro: ['El lector local convierte documentos de Office y OpenDocument a Markdown. Así, el agente puede buscar en una tabla o un párrafo con las mismas herramientas que usa para leer texto.', 'The local reader converts Office and OpenDocument files to Markdown. The agent can then search tables and paragraphs using the same tools it uses for text.'],
+    cmd: 'unicorn cat rollout.docx --words "rollback criteria"',
+    steps: [
+      ['Leer', 'Read', 'Unicorn abre el archivo y reconoce su formato. También puede leer una ruta dentro de un archivo comprimido.', 'Unicorn opens the file and identifies its format. It can also read a path inside an archive.', 'rollout.docx\nbackup.zip/docs/rollout.docx'],
+      ['Convertir', 'Convert', 'Los títulos y las tablas pasan a una representación de texto que conserva su estructura.', 'Headings and tables become text that preserves their structure.', '# Rollout\n## Rollback criteria\n| Signal | Threshold |\n| Errors | > 5%      |'],
+      ['Seleccionar', 'Select', 'Con --words, los términos de la consulta guían la selección. En este ejemplo, el encabezado «Rollback criteria» aporta una coincidencia directa. El resultado conserva el umbral y la duración tal como figuran en el documento.', 'With --words, query terms guide passage selection. Here the heading “Rollback criteria” is a direct match. The result preserves the threshold and duration as written in the document.', '## Rollback criteria\nRoll back if errors exceed 5% for two minutes.'],
+    ],
+  },
+  {
+    id: 'web', name: ['Web', 'Web'], title: ['De varias fuentes al texto original.', 'From several sources to the original text.'],
+    intro: ['Una pregunta activa la búsqueda web. Si el agente ya tiene una URL, Unicorn puede ir directo a esa página y seleccionar los pasajes que responden a la consulta.', 'A question starts a web search. If the agent already has a URL, Unicorn can go straight to that page and select passages that answer the question.'],
+    cmd: 'unicorn web "Astro static output"',
+    steps: [
+      ['Consultar', 'Search', 'El motor consulta varias fuentes en paralelo. Si configuraste una API inteligente, también puede recibir una respuesta del proveedor con citas.', 'The engine queries several sources in parallel. If you configured a smart API, it can also receive a provider answer with citations.', 'DuckDuckGo      → URLs\nWikipedia       → URLs\nStack Overflow  → URLs'],
+      ['Combinar', 'Merge', 'RRF combina la posición de cada enlace en las listas de origen. Unicorn reúne las URLs repetidas y usa BM25F para valorar el título y la descripción.', 'Reciprocal Rank Fusion (RRF) combines the positions of links in the source lists. Unicorn merges duplicate URLs and uses BM25F to score titles and descriptions.', 'A   B   C\nB   D   A\n─────────\nB   A   C   D'],
+      ['Extraer', 'Extract', 'Dentro de la página, BM25 puntúa los términos de la pregunta y Blink multilingüe compara cada bloque con la consulta. TextRank identifica los bloques centrales por su parecido con otros bloques importantes. Unicorn selecciona pasajes con poca repetición y los devuelve en el orden de la página.', 'Within a page, BM25 scores matches to the query terms and multilingual Blink compares each block with the query. TextRank identifies central blocks by their similarity to other important blocks. Unicorn selects passages with little overlap and returns them in page order.', '# Static output\n  ...\n## Build\n  ...\n↗ docs.astro.build'],
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cómo funciona · Unicorn</title>
+  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}><link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<Header guide />
+<main class="guide">
+  <div class="guide-intro">
+    <div>
+      <a href={import.meta.env.BASE_URL} data-es="← Inicio" data-en="← Home">← Inicio</a>
+      <h1><span data-es="Cómo funciona" data-en="How">Cómo funciona</span> <span class="unicorn-accent">Unicorn</span><span data-es="." data-en=" works.">.</span></h1>
+      <p data-es="Tu agente puede buscar una condición en un informe, una definición en el código o una respuesta en la web. El comando determina dónde buscar y qué cuenta como coincidencia. Elegí un recorrido para seguir la consulta paso a paso." data-en="Your agent can look for a condition in a report, a definition in code or an answer on the web. The command determines where to search and what counts as a match. Choose a path to follow the query step by step.">Tu agente puede buscar una condición en un informe, una definición en el código o una respuesta en la web. El comando determina dónde buscar y qué cuenta como coincidencia. Elegí un recorrido para seguir la consulta paso a paso.</p>
+      <div class="route-links">{routes.map(r => <a href={'#'+r.id} data-es={r.name[0]} data-en={r.name[1]}>{r.name[0]}</a>)}</div>
+    </div>
+    <img src={import.meta.env.BASE_URL + 'unicorn.pet.pc.png'} alt="" width="240" height="240">
+  </div>
+  <section class="ranking">
+    <h2 data-es="Cómo se ordena una búsqueda." data-en="How search results are ranked.">Cómo se ordena una búsqueda.</h2>
+    <ol>{overview.map(({ title, text }) => <li>
+      <h3 data-es={title[0]} data-en={title[1]}>{title[0]}</h3>
+      <p data-es={text[0]} data-en={text[1]}>{text[0]}</p>
+    </li>)}</ol>
+    <p class="note" data-es="Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico." data-en="Unicorn chooses a model for each candidate. blink-code-16M compares code snippets and blink-multilingual-64M compares prose, documents and web pages. Both run on your machine. If a model is unavailable, its candidates keep their lexical ranking.">Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico.</p>
+  </section>
+  {routes.map((r, i) => <article id={r.id}>
+    <div class="copy">
+      <small>0{i+1} · <span data-es={r.name[0]} data-en={r.name[1]}>{r.name[0]}</span></small>
+      <h2 data-es={r.title[0]} data-en={r.title[1]}>{r.title[0]}</h2>
+      <p data-es={r.intro[0]} data-en={r.intro[1]}>{r.intro[0]}</p>
+      {r.note && <p class="note" data-es={r.note[0]} data-en={r.note[1]}>{r.note[0]}</p>}
+    </div>
+    <div class="example">
+      <div class="command"><span aria-hidden="true">$ </span><code>{r.cmd}</code></div>
+      <div class="steps" role="group" aria-label={r.cmd}>{r.steps.map(([es,en], n) => <button type="button" aria-controls={r.id+'-'+n} aria-pressed={n===0}><b aria-hidden="true">{n+1}</b> <span data-es={es} data-en={en}>{es}</span></button>)}</div>
+      {r.steps.map(([, , es,en,output], n) => <div class="frame" id={r.id+'-'+n} hidden={n!==0}>
+        <p data-es={es} data-en={en}>{es}</p>
+        <small data-es="Ejemplo ilustrativo" data-en="Illustrative example">Ejemplo ilustrativo</small>
+        <pre>{output}</pre>
+      </div>)}
+    </div>
+  </article>)}
+</main>
+<Footer />
+<script>
+  document.querySelectorAll('.example').forEach(example => {
+    const buttons = example.querySelectorAll('button');
+    const frames = example.querySelectorAll<HTMLElement>('.frame');
+    buttons.forEach((button, index) => button.onclick = () => {
+      buttons.forEach((item, n) => item.setAttribute('aria-pressed', String(index === n)));
+      frames.forEach((frame, n) => frame.hidden = index !== n);
+    });
+  });
+  function progress() {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('progress')!.style.width = (height ? scrollY / height * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  progress();
+</script>
+</body>
+</html>
+<style>
+  .guide{background:linear-gradient(150deg,#edf8f5,#f9f7fc 48%,#eaf2f8);padding:clamp(6rem,10vw,9rem) max(6vw,calc((100% - 1100px)/2)) 10rem;color:var(--ink)}
+  .guide-intro,article{display:grid;align-items:center;gap:clamp(2rem,5vw,5rem)}
+  .guide-intro{grid-template-columns:1fr auto;padding-bottom:4rem}
+  .guide-intro img{width:clamp(120px,19vw,240px);height:auto}
+  .guide-intro a{color:var(--deep);font-weight:700}
+  .ranking{padding-bottom:clamp(2rem,5vw,4rem)}
+  .ranking ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem 2.3rem;padding:0;list-style-position:inside}
+  .ranking li::marker{color:var(--deep);font-weight:700}
+  .ranking h3{display:inline;font:700 1.15rem Outfit,sans-serif}
+  .ranking li p{margin:.5rem 0 0}
+  .ranking p.note{max-width:85ch}
+  .guide h1,.guide h2{font-family:Outfit,sans-serif;letter-spacing:-.045em;line-height:1.05;margin:.4em 0 .3em}
+  .guide h1{font-size:clamp(3rem,6.5vw,5.8rem)}
+  .unicorn-accent{color:var(--mint)}
+  .guide h2{font-size:clamp(2.15rem,3.9vw,3.5rem)}
+  .guide p{font-size:1.04rem;line-height:1.65;color:#46575c;max-width:58ch}
+  .route-links,.steps{display:flex;flex-wrap:wrap;gap:.5rem}
+  .route-links{margin-top:1.5rem}
+  .route-links a,.steps button{border-radius:2rem;border:1px solid #bdcece;text-decoration:none;padding:.45rem .9rem;background:#ffffffbd}
+  article{grid-template-columns:4fr 5fr;border-top:1px solid #cbdadc;padding:clamp(3rem,6vw,5.5rem) 0;scroll-margin-top:65px}
+  .copy small,.frame small{font-weight:700;color:#526a71;letter-spacing:.07em}
+  .guide .note{border-left:3px solid #a4cfc6;padding-left:.9rem;font-size:.91rem}
+  .example{min-width:0;border:1px solid #cedadc;background:white;border-radius:1.4rem;overflow:hidden;box-shadow:0 14px 40px #173d4010}
+  .command{padding:1rem 1.4rem;background:#203738;color:#effcf7;overflow-wrap:anywhere}
+  .command span{color:#95d7c6}
+  .steps{padding:1.2rem 1.3rem .4rem}
+  .steps button{cursor:pointer;color:#384c50;font:inherit;font-size:.88rem;font-weight:700}
+  .steps b{font:normal .78rem monospace;margin-right:.15rem}
+  .steps button[aria-pressed=true]{background:#d0eae3;border-color:#82b3a6;color:#163d35}
+  .frame{padding:0 1.4rem 1.4rem;min-height:15rem}
+  .frame small{font-size:.69rem;text-transform:uppercase}
+  pre{margin:.4rem 0 0;padding:1rem;border-radius:.7rem;background:#f1f6f5;color:#24403e;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5;text-align:left}
+  @media(prefers-reduced-motion:no-preference){.frame:not([hidden]) pre{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}}
+  @media(max-width:720px){article,.guide-intro{grid-template-columns:1fr}.guide-intro{position:relative}.guide-intro img{position:absolute;right:0;top:-2.1rem;width:70px}.guide h1{margin-top:.7em}.frame{min-height:0}}
+</style>
