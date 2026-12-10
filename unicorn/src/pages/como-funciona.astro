@@ -80,6 +80,17 @@ const routes = [
       ['Solo con skill', 'With the skill alone', 'En clientes sin hook, la integración depende de que el agente lea la skill. Podés pedírselo al empezar la sesión. Siguiendo la guía, el propio agente escribe unicorn delante del comando y lee el resultado en la terminal.', 'In clients without a hook, the integration relies on the agent reading the skill. You can ask it to do so at the start of the session. Following the guide, the agent prefixes the command with unicorn itself and reads the result in the terminal.', 'SKILL.md\n  → $ unicorn rg timeout src/'],
     ],
   },
+  {
+    id: 'manager', name: ['Unicorn Manager', 'Unicorn Manager'], title: ['Qué instala y gestiona Unicorn Manager.', 'What Unicorn Manager installs and manages.'],
+    intro: ['Unicorn Manager es el asistente gráfico que instala la herramienta de línea de comandos para tu usuario. El ejecutable que descargás ya incluye el binario de Unicorn, la skill y las instrucciones para registrar los hooks de cada cliente compatible. También sabe dónde descargar los modelos y cómo verificar los archivos.', 'Unicorn Manager is the graphical app that installs the command-line tool for your user account. The executable you download includes the Unicorn binary, the skill and the instructions for registering hooks in each supported client. It also knows where to download the models and how to verify the files.'],
+    note: ['Una vez configurado, tu agente llama directamente a Unicorn. Podés cerrar el Manager y volver a abrirlo cuando quieras cambiar de agentes, ajustar los proveedores web o gestionar la memoria de sesiones.', 'Once configured, your agent calls Unicorn directly. You can close the Manager and reopen it whenever you want to change agents, configure web providers or manage session memory.'],
+    cmd: 'unicorn-manager',
+    steps: [
+      ['Elegir', 'Choose', 'Elegís los agentes y sus perfiles. Si agregás un proveedor web, el Manager guarda su clave en el almacén seguro del sistema. Antes de instalar, te muestra un resumen para confirmar.', 'Choose your agents and their profiles. If you add a web provider, the Manager saves its key in the system credential store. You review a summary before installing.', 'Claude Code · Codex · Gemini CLI'],
+      ['Instalar', 'Install', 'El Manager copia Unicorn y el propio Manager en ~/.unicorn/bin y añade esa carpeta a tu PATH. Instala la skill en los perfiles elegidos y registra el hook donde el cliente lo admite.', 'The Manager copies Unicorn and itself into ~/.unicorn/bin and adds that directory to your PATH. It installs the skill in the selected profiles and registers the hook where the client supports it.', '~/.unicorn/bin/\n  unicorn\n  unicorn-manager'],
+      ['Descargar', 'Download', 'Al final descarga los dos modelos Blink y comprueba sus archivos con SHA-256. Si activás la memoria de sesiones, prepara también Gemma 4 E4B y descarga llama-server de llama.cpp o usa una copia que ya tengas.', 'Finally, the Manager downloads the two Blink models and checks their files using SHA-256. If you enable session memory, it also sets up Gemma 4 E4B and either downloads llama-server from llama.cpp or uses an existing copy.', '~/.unicorn/models/\n  blink-code-16m\n  blink-multilingual-64m'],
+    ],
+  },
 ];
 ---
 <!doctype html>

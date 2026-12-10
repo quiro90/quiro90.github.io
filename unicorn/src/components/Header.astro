@@ -21,6 +21,7 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
   ['#web', 'Consultar la web', 'Search the web'],
   ['#memoria', 'Consultar la memoria', 'Recall session notes'],
   ['#agente', 'Integración con tu agente', 'Agent integration'],
+  ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
   ['#involucrate', 'Involucrate', 'Get involved'],
 ] : sections.map(([id, es, en]) => [id.startsWith('/') ? id : '#' + id, es, en]);
 ---
