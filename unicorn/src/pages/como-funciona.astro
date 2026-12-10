@@ -59,6 +59,16 @@ const routes = [
       ['Extraer', 'Extract', 'Dentro de la página, BM25 puntúa los términos de la pregunta y Blink multilingüe compara cada bloque con la consulta. TextRank identifica los bloques centrales por su parecido con otros bloques importantes. Unicorn selecciona pasajes con poca repetición y los devuelve en el orden de la página.', 'Within a page, BM25 scores matches to the query terms and multilingual Blink compares each block with the query. TextRank identifies central blocks by their similarity to other important blocks. Unicorn selects passages with little overlap and returns them in page order.', '# Static output\n  ...\n## Build\n  ...\n↗ docs.astro.build'],
     ],
   },
+  {
+    id: 'memoria', name: ['Memoria', 'Memory'], title: ['De una conversación a una nota.', 'From a conversation to a note.'],
+    intro: ['Una decisión que tomaste con un agente puede servirte cuando retomás el proyecto con otro. Al activar la memoria de sesiones en Unicorn Manager, ambos pueden consultar las notas locales del proyecto.', 'A decision you made with one agent can help when you return to the project with another. Enable session memory in Unicorn Manager and both can look up the project’s local notes.'],
+    cmd: 'unicorn recall "rollout"',
+    steps: [
+      ['Leer el historial', 'Read history', 'Unicorn lee tus mensajes y las respuestas del agente en los historiales locales de clientes como Claude Code, Codex, Gemini CLI, Cursor y OpenCode. Omite las llamadas a herramientas y sus resultados. Cada tanda prioriza las sesiones recientes y reserva espacio para las antiguas.', 'Unicorn reads your messages and the agent’s replies from local histories kept by clients such as Claude Code, Codex, Gemini CLI, Cursor and OpenCode. It skips tool calls and their output. Each batch prioritizes recent sessions and reserves room for older ones.', 'Codex · rollout\n“Roll back if errors exceed 5% for two minutes.”'],
+      ['Crear notas', 'Write notes', 'Gemma lee la conversación por bloques y redacta una línea por idea. Registra qué se decidió, se hizo, se descartó o quedó pendiente. Unicorn agrupa las notas por tema con Blink y toma la fecha y el agente del historial original.', 'Gemma reads the conversation in blocks and writes one line per idea, recording what was decided, completed, dropped or left open. Unicorn groups notes by topic with Blink and takes the date and agent name from the original history.', '# Rollout\n- Rollback agreed: errors above 5% for two minutes.'],
+      ['Consultar', 'Recall', 'Cuando otro agente ejecuta recall, Unicorn busca el tema en su base SQLite local. Da prioridad al proyecto actual y muestra las líneas pertinentes. Consultar las notas no requiere arrancar Gemma.', 'When another agent runs recall, Unicorn looks up the topic in its local SQLite database. It prioritizes the current project and returns the relevant lines. Reading the notes does not require starting Gemma.', '$ unicorn recall "rollout"\nRollout\n  Rollback agreed: errors above 5% for two minutes.'],
+    ],
+  },
 ];
 ---
 <!doctype html>
@@ -88,6 +98,7 @@ const routes = [
       <p data-es={text[0]} data-en={text[1]}>{text[0]}</p>
     </li>)}</ol>
     <p class="note" data-es="Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico." data-en="Unicorn chooses a model for each candidate. blink-code-16M compares code snippets and blink-multilingual-64M compares prose, documents and web pages. Both run on your machine. If a model is unavailable, its candidates keep their lexical ranking.">Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico.</p>
+    <p class="note" data-es="Si activás la memoria de sesiones, Gemma 4 E4B, un modelo de lenguaje local, se ejecuta con llama.cpp cuando tu equipo tiene poca actividad. En segundo plano convierte conversaciones anteriores en notas que tus agentes pueden consultar después." data-en="If you enable session memory, Gemma 4 E4B, a local language model, runs through llama.cpp when your machine is quiet. It turns past conversations into notes in the background so your agents can look them up later.">Si activás la memoria de sesiones, Gemma 4 E4B, un modelo de lenguaje local, se ejecuta con llama.cpp cuando tu equipo tiene poca actividad. En segundo plano convierte conversaciones anteriores en notas que tus agentes pueden consultar después.</p>
   </section>
   {routes.map((r, i) => <article id={r.id}>
     <div class="copy">
