@@ -47,46 +47,129 @@ function syncLanguage() {
 }
 document.addEventListener('unicorn-language', syncLanguage);
 syncLanguage();
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));function scroll(){const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';const rainbow=document.querySelector('.rainbow');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=rainbow.getBoundingClientRect();rainbow.style.translate='0 '+Math.max(-35,Math.min(35,(r.top-innerHeight/3)*.06))+'px'}}window.addEventListener('scroll',scroll,{passive:true});scroll();
-// Each boundary has its own cloud layers. Position and opacity are pure functions of scroll.
-const chapterElements=[...document.querySelectorAll('section')], cloudField=document.getElementById('cloud-field'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
-const smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+
+// The document handles vertical travel. Only the relative motion of each layer needs JS.
+const chapterElements = [...document.querySelectorAll('main section')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const progressBar = document.getElementById('progress');
+const rainbow = document.querySelector('.rainbow');
+progressBar.classList.add('scroll-track');
+
+const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+function smooth(n) {
+  n = clamp(n);
+  return n * n * (3 - 2 * n);
+}
 const bankShape='M-50 125 C-5 80 35 82 64 99 C80 42 155 30 205 78 C240 10 325 13 363 69 C420 24 478 38 505 92 C550 18 646 16 685 70 C725 43 802 26 845 84 C886 18 972 22 1009 77 C1056 24 1136 41 1169 90 C1235 30 1306 30 1342 90 C1380 48 1430 63 1490 104 L1490 173 C1448 195 1382 211 1332 181 C1285 230 1204 228 1156 183 C1111 226 1031 228 982 182 C934 213 872 224 821 183 C775 229 689 231 644 185 C601 223 532 227 480 182 C425 224 350 232 300 184 C254 219 177 221 130 183 C68 218 7 209 -50 177Z';
 const puffShape='M23 82 C7 82 1 67 10 55 C15 47 24 44 34 46 C35 26 51 15 67 16 C83 16 97 28 101 43 C116 33 136 39 142 56 C159 53 176 63 176 78 C176 90 166 97 151 97 H30 C18 97 13 90 23 82Z';
-function bank(cls,fill){return `<svg class="cloud-bank ${cls}" viewBox="0 0 1440 240" preserveAspectRatio="none"><path fill="${fill}" d="${bankShape}"/></svg>`}
-function puff(cls,fill){return `<svg class="cloud-puff ${cls}" viewBox="0 0 184 104"><path fill="${fill}" d="${puffShape}"/></svg>`}
-const boundaries=chapterElements.slice(1).map((section,i)=>{const node=document.createElement('div');node.className='cloud-boundary';node.innerHTML=
-  bank('back',i%2?'#e9e5fb':'#e1f7f1')+
-  bank('front','#ffffff')+
-  puff('left','#fff')+puff('right','#fff')+
-  puff('left tiny','#e9e1f9')+puff('right tiny','#def6ef')+
-  puff('left soft mini','#fff')+puff('right soft mini','#fff')+
-  puff('left soft tiny','#f2ecfd')+puff('right soft tiny','#eafbf5');
-cloudField.append(node);return {section,node,layers:[...node.children]}});
-let framePending=false;
-function updateClouds(){framePending=false;const h=window.innerHeight;if(reduced.matches)return;const mobile=innerWidth<=760;const bankH=mobile?Math.min(135,Math.max(75,h*.15)):Math.min(205,Math.max(95,h*.21));
- for(const {section,node,layers} of boundaries){const y=section.getBoundingClientRect().top;const near=y>-bankH*2.3&&y<h+bankH*1.35;node.classList.toggle('is-near',near);if(!near)continue;
- const progress=clamp(1-y/h),middle=Math.sin(Math.PI*progress);const fade=smooth((y+bankH*1.85)/(bankH*1.12))*smooth((h+bankH*1.4-y)/(bankH*1.35));
- const [back,front,...puffs]=layers;
- back.style.transform=`translate3d(${(progress-.5)*1.8}%,${y-bankH*.74+(progress-.5)*bankH*.28}px,0)`;back.style.opacity=String((.58+.18*middle)*fade);
- front.style.transform=`translate3d(${(.5-progress)*1.2}%,${y-bankH*.49-(progress-.5)*bankH*.08}px,0)`;front.style.opacity=String((.87+.09*middle)*fade);
- // The small clouds already sit along the bottom when a chapter is reached.
- // Their opening and fading depend only on scroll position, so scrolling upward gathers them again.
- puffs.forEach((el,i)=>{
-   const side=i%2===0?-1:1,pair=Math.floor(i/2);
-   const open=smooth(progress/.87),opacity=(1-smooth((progress-.18)/.68))*fade;
-   const offsets=[.32,.22,.10,.43],heights=[.51,.82,.66,.92];
-   const initial=innerWidth*(.5+side*offsets[pair]);
-   const spread=innerWidth*(.17+pair*.035);
-   const x=initial+side*spread*open-el.getBoundingClientRect().width/2;
-   const dy=-bankH*heights[pair]-bankH*(.12+pair*.055)*open;
-   el.style.transform=`translate3d(${x}px,${y+dy}px,0)`;
-   el.style.opacity=String(opacity*[.95,.78,.88,.68][pair]);
- });
- }}
-function scheduleClouds(){if(!framePending){framePending=true;requestAnimationFrame(updateClouds)}}
-window.addEventListener('scroll',scheduleClouds,{passive:true});window.addEventListener('resize',scheduleClouds);reduced.addEventListener('change',scheduleClouds);updateClouds();
+
+// Keep the filtered SVG static inside each moving layer.
+function bank(cls, fill) {
+  return `<div class="cloud-bank ${cls}"><svg viewBox="0 0 1440 240" preserveAspectRatio="none"><path fill="${fill}" d="${bankShape}"/></svg></div>`;
+}
+function puff(cls, fill) {
+  return `<div class="cloud-puff ${cls}"><svg viewBox="0 0 184 104"><path fill="${fill}" d="${puffShape}"/></svg></div>`;
+}
+const pairs = [
+  { size: '',     colors: ['#fff', '#fff'],       offset: .32, height: .51, opacity: .95 },
+  { size: 'tiny', colors: ['#e9e1f9', '#def6ef'], offset: .22, height: .82, opacity: .78 },
+  { size: 'mini', colors: ['#fff', '#fff'],       offset: .10, height: .66, opacity: .88 },
+  { size: 'tiny', colors: ['#f2ecfd', '#eafbf5'], offset: .43, height: .92, opacity: .68 },
+];
+const boundaries = chapterElements.slice(1).map((section, i) => {
+  const node = document.createElement('div');
+  node.className = 'cloud-boundary';
+  node.setAttribute('aria-hidden', 'true');
+  node.innerHTML = bank('back', i % 2 ? '#e9e5fb' : '#e1f7f1') + bank('front', '#fff') +
+    pairs.map(({ size, colors }) => puff(size, colors[0]) + puff(size, colors[1])).join('');
+  section.before(node);
+  const [back, front, ...puffs] = node.children;
+  return { section, node, back, front, puffs, top: 0, active: false };
+});
+
+let width, height, bankH, maxScroll, rainbowTop;
+let needsMeasure = true;
+let framePending = false;
+
+// Read geometry together, only when the viewport or page layout changes.
+function measure(scroll) {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  bankH = width <= 760 ? clamp(height * .15, 75, 135) : clamp(height * .21, 95, 205);
+  maxScroll = document.documentElement.scrollHeight - height;
+  for (const boundary of boundaries) {
+    boundary.top = boundary.section.getBoundingClientRect().top + scroll;
+  }
+  // SVG has no offsetTop. Read its CSS inset without the current parallax transform.
+  rainbowTop = boundaries[0].top + parseFloat(getComputedStyle(rainbow).top);
+  needsMeasure = false;
+}
+
+function updateClouds(boundary, y) {
+  const near = y > -bankH * 2.3 && y < height + bankH * 1.35;
+  if (near !== boundary.active) {
+    boundary.node.classList.toggle('is-near', near);
+    boundary.active = near;
+  }
+  if (!near) return;
+
+  const { back, front, puffs } = boundary;
+  const progress = clamp(1 - y / height);
+  const middle = Math.sin(Math.PI * progress);
+  const fade = smooth((y + bankH * 1.85) / (bankH * 1.12)) *
+    smooth((height + bankH * 1.4 - y) / (bankH * 1.35));
+  const shift = progress - .5;
+  back.style.transform = `translate3d(${shift * 1.8}%,${bankH * (-.74 + shift * .28)}px,0)`;
+  back.style.opacity = (.58 + .18 * middle) * fade;
+  front.style.transform = `translate3d(${-shift * 1.2}%,${bankH * (-.49 - shift * .08)}px,0)`;
+  front.style.opacity = (.87 + .09 * middle) * fade;
+
+  const open = smooth(progress / .87);
+  const opacity = (1 - smooth((progress - .18) / .68)) * fade;
+  for (let i = 0; i < pairs.length; i++) {
+    const pair = pairs[i];
+    const spread = pair.offset + (.17 + i * .035) * open;
+    const dy = -bankH * (pair.height + (.12 + i * .055) * open);
+    const left = puffs[i * 2], right = puffs[i * 2 + 1];
+    // The percentage centers each puff without measuring its rendered width.
+    left.style.transform = `translate3d(calc(${width * (.5 - spread)}px - 50%),${dy}px,0)`;
+    right.style.transform = `translate3d(calc(${width * (.5 + spread)}px - 50%),${dy}px,0)`;
+    left.style.opacity = right.style.opacity = opacity * pair.opacity;
+  }
+}
+
+function renderScroll() {
+  framePending = false;
+  const scroll = window.scrollY;
+  if (needsMeasure) measure(scroll);
+  progressBar.style.transform = `scaleX(${maxScroll > 0 ? clamp(scroll / maxScroll) : 0})`;
+  if (reduced.matches) {
+    rainbow.style.translate = '';
+    return;
+  }
+  const offset = clamp((rainbowTop - scroll - height / 3) * .06, -35, 35);
+  rainbow.style.translate = `0 ${offset}px`;
+  for (const boundary of boundaries) updateClouds(boundary, boundary.top - scroll);
+}
+
+function scheduleScroll() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(renderScroll);
+}
+function invalidateLayout() {
+  needsMeasure = true;
+  scheduleScroll();
+}
+window.addEventListener('scroll', scheduleScroll, { passive: true });
+window.addEventListener('resize', invalidateLayout);
+reduced.addEventListener('change', invalidateLayout);
+const sectionResize = new ResizeObserver(invalidateLayout);
+sectionResize.observe(document.body);
+chapterElements.forEach(section => sectionResize.observe(section));
+renderScroll();
 
 const buttons = [...document.querySelectorAll('[data-example]')];
 const examples = [...document.querySelectorAll('.example')];
