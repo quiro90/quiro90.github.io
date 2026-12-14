@@ -82,7 +82,7 @@ const managerAgents = [
     <strong data-es="Unicorn es una herramienta local" data-en="Unicorn is a local tool">Unicorn es una herramienta local</strong>{' '}
     <span data-es="que conecta a tus agentes con tu proyecto, la web y las decisiones que ya tomaste." data-en="that connects your agents to your project, the web and past decisions.">que conecta a tus agentes con tu proyecto, la web y las decisiones que ya tomaste.</span>
   </p>
-  <p class="intro-detail" data-es="La skill solo guía al agente. Unicorn filtra los resultados con algoritmos y embeddings sin gastar tokens de tu IA. El LLM local y las API web son opcionales." data-en="The skill just guides your agent. Unicorn uses algorithms and embeddings to filter results without using your AI’s tokens. The local LLM and web APIs are optional.">La skill solo guía al agente. Unicorn filtra los resultados con algoritmos y embeddings sin gastar tokens de tu IA. El LLM local y las API web son opcionales.</p>
+  <p class="intro-detail" data-es="La skill le enseña al agente a usar Unicorn. La búsqueda local ordena los resultados antes de que lleguen a la IA. El modelo de lenguaje local y las API web son opcionales." data-en="The skill teaches your agent how to use Unicorn. Local search ranks results before they reach the AI. The local language model and web APIs are optional.">La skill le enseña al agente a usar Unicorn. La búsqueda local ordena los resultados antes de que lleguen a la IA. El modelo de lenguaje local y las API web son opcionales.</p>
   <ul class="powers">
     <li>
       <svg class="search" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 28l10 10M31 19a12 12 0 1 1-24 0 12 12 0 1 1 24 0M13 19a6 6 0 0 1 6-6"/></svg>
@@ -109,7 +109,7 @@ const managerAgents = [
       <svg class="sparkle" viewBox="0 0 44 44" aria-hidden="true"><path d="M18 8Q20 23 33 24 20 26 18 40 16 26 3 24 16 23 18 8ZM34 3Q35 10 41 11 35 12 34 19 33 12 27 11 33 10 34 3Z"/></svg>
       <div>
         <h3 data-es="Menos ruido, menos tokens" data-en="Less noise, fewer tokens">Menos ruido, menos tokens</h3>
-        <p data-es="Unicorn prioriza los resultados más útiles y limita cuánto texto recibe tu agente." data-en="Unicorn puts the most useful results first and limits how much text your agent receives.">Unicorn prioriza los resultados más útiles y limita cuánto texto recibe tu agente.</p>
+        <p data-es="Con --words o --weight, Unicorn puede acortar búsquedas largas para que ocupen menos espacio en el contexto de tu agente." data-en="With --words or --weight, Unicorn can shorten long search results so they take up less of your agent’s context window.">Con --words o --weight, Unicorn puede acortar búsquedas largas para que ocupen menos espacio en el contexto de tu agente.</p>
       </div>
     </li>
   </ul>
@@ -130,8 +130,8 @@ const managerAgents = [
     </div>
     <div class="panel after">
       <h3><span aria-hidden="true">✦ </span><span data-es="Con Unicorn" data-en="With Unicorn">Con Unicorn</span></h3>
-      <div class="bubble" data-es="Encontré 18 archivos relacionados." data-en="I found 18 related files.">Encontré 18 archivos relacionados.</div>
-      <div class="bubble" data-es="Unicorn descartó 10 y ordenó los otros 8 por relevancia." data-en="Unicorn filtered out 10 and ranked the other 8 by relevance.">Unicorn descartó 10 y ordenó los otros 8 por relevancia.</div>
+      <div class="bubble" data-es="Busqué timeout con --words &quot;api config&quot;. Encontré coincidencias en 18 archivos." data-en="I searched for timeout with --words &quot;api config&quot;. I found matches in 18 files.">Busqué timeout con --words &quot;api config&quot;. Encontré coincidencias en 18 archivos.</div>
+      <div class="bubble" data-es="Unicorn dejó afuera 10 archivos sin relación y ordenó los otros 8." data-en="Unicorn left out 10 unrelated files and ranked the other 8.">Unicorn dejó afuera 10 archivos sin relación y ordenó los otros 8.</div>
       <div class="bubble good" data-es="¡Con los primeros 2 me alcanzó! El tiempo de espera se define en config.ts." data-en="The first 2 were enough! The timeout is set in config.ts.">¡Con los primeros 2 me alcanzó! El tiempo de espera se define en config.ts.</div>
     </div>
   </div>
@@ -145,7 +145,7 @@ const managerAgents = [
 <h2>
 <span data-es="Más relevancia," data-en="More relevance,">Más relevancia,</span> <em data-es="menos ruido." data-en="less noise.">menos ruido.</em>
 </h2>
-<p data-es="Unicorn ordena las coincidencias y muestra primero el código que responde a tu consulta. Incluye las definiciones relacionadas y sugiere otros archivos que conviene revisar." data-en="Unicorn ranks matches and shows the code that answers your question first. It includes related definitions and suggests other files worth checking.">Unicorn ordena las coincidencias y muestra primero el código que responde a tu consulta. Incluye las definiciones relacionadas y sugiere otros archivos que conviene revisar.</p>
+<p data-es="Tu agente usa --words para indicar qué busca y --weight para dar prioridad a una ruta o un término. Con cualquiera de las dos opciones, Unicorn puede seleccionar los fragmentos más útiles de una búsqueda larga." data-en="Your agent uses --words to describe what it’s looking for and --weight to prioritize a path or term. With either option, Unicorn can pick out the most useful snippets from a long list of matches.">Tu agente usa --words para indicar qué busca y --weight para dar prioridad a una ruta o un término. Con cualquiera de las dos opciones, Unicorn puede seleccionar los fragmentos más útiles de una búsqueda larga.</p>
 <p data-es="También busca dentro de documentos, planillas y presentaciones, y puede leer archivos comprimidos sin extraerlos." data-en="It also searches documents, spreadsheets and presentations, and reads archives without unpacking them.">También busca dentro de documentos, planillas y presentaciones, y puede leer archivos comprimidos sin extraerlos.</p>
 <button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="native-info" data-dialog="native-info"><span data-es="Cómo se integra con tus comandos" data-en="How it works with your commands">Cómo se integra con tus comandos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></button>
 </div>
@@ -329,13 +329,17 @@ const managerAgents = [
 <img class="pixel-unicorn" src={import.meta.env.BASE_URL + 'unicorn.pet.png'} alt="">
 <p class="pet-aside" id="pet-aside"></p>
 <div class="example" style="width:100%">
-<code class="term-prompt" style="display:block">$ unicorn rg 'connect_timeout: Duration::' -g net.rs</code>
+<code class="term-prompt" style="display:block">$ unicorn rg timeout crates/ --weight "connect"</code>
 <div class="term-phrase">
-<pre>-- high relevance (1 of 1 match in 1 file):
-[1] crates/unicorn-core/src/sources/net.rs:132-146 Policy::new
+<pre>-- high relevance (7 of 168 matches in 39 files):
+[1] crates/unicorn-core/src/sources/net.rs:636-678 SourceClient::call
 …
-137:            connect_timeout: Duration::from_secs(3).min(limits.timeout),</pre>
+648:            Some(self.policy.connect_timeout),
+…
+-- omitted 33 files with no relation to --weight
+…</pre>
 </div>
+<small class="example-note" data-es="Extracto de una búsqueda en Unicorn v0.5.16. Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión." data-en="Excerpt from a search in Unicorn v0.5.16. Prioritizing connect let Unicorn skip 33 files unrelated to the connection.">Extracto de una búsqueda en Unicorn v0.5.16. Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión.</small>
 </div>
 <div class="example" style="width:100%" hidden>
 <code class="term-prompt" style="display:block">$ unicorn web &quot;Astro build&quot;</code>
@@ -375,8 +379,8 @@ Fuente: docs.astro.build</pre>
 </svg>
 </div>
 <h3 id="native-info-title" data-es="Comandos nativos · Sin complicaciones" data-en="Native commands · No extra complexity">Comandos nativos · Sin complicaciones</h3>
-<p data-es="Tu agente sigue usando comandos como ls, find y grep. En los clientes compatibles, Unicorn los adapta automáticamente mediante hooks. Ejecuta la búsqueda y selecciona los resultados relevantes antes de devolvérselos al agente." data-en="Your agent keeps using familiar commands like ls, find and grep. In supported clients, Unicorn automatically adapts them through hooks. It runs the search and selects relevant results before sending them back to the agent.">Tu agente sigue usando comandos como ls, find y grep. En los clientes compatibles, Unicorn los adapta automáticamente mediante hooks. Ejecuta la búsqueda y selecciona los resultados relevantes antes de devolvérselos al agente.</p>
-<p data-es="En clientes sin hooks, la guía que instala Unicorn Manager le enseña al agente a usar comandos como unicorn rg directamente." data-en="On clients without hooks, the guide installed by Unicorn Manager teaches your agent to run commands like unicorn rg directly.">En clientes sin hooks, la guía que instala Unicorn Manager le enseña al agente a usar comandos como unicorn rg directamente.</p>
+<p data-es="En clientes compatibles, un hook puede convertir rg en unicorn rg y conservar los argumentos. Sin --words ni --weight, Unicorn reordena las líneas hasta el límite de salida. También puede sugerir archivos y definiciones relacionados." data-en="In supported clients, a hook can turn rg into unicorn rg and keep its arguments. Without --words or --weight, Unicorn reorders matching lines up to the output limit. It can also suggest related files and definitions.">En clientes compatibles, un hook puede convertir rg en unicorn rg y conservar los argumentos. Sin --words ni --weight, Unicorn reordena las líneas hasta el límite de salida. También puede sugerir archivos y definiciones relacionados.</p>
+<p data-es="Con o sin hook, la guía que instala Unicorn Manager le enseña al agente a usar --words y --weight cuando necesita acotar los resultados." data-en="With or without a hook, the guide installed by Unicorn Manager teaches your agent to use --words and --weight to narrow down results.">Con o sin hook, la guía que instala Unicorn Manager le enseña al agente a usar --words y --weight cuando necesita acotar los resultados.</p>
 </div>
 </dialog>
 <dialog class="tech-dialog" id="web-info" aria-labelledby="web-info-title">
