@@ -6,6 +6,7 @@ Sites for my projects, published with GitHub Pages.
 |---|---|
 | `home/` | https://quiro90.github.io/ |
 | `litespec/` | https://quiro90.github.io/litespec/ |
+| `unicorn/` | https://quiro90.github.io/unicorn/ |
 
 `.github/workflows/deploy.yml` publishes on every push to `main`:
 
@@ -20,10 +21,18 @@ At build time, the site reads `CHANGELOG.md` and `CHANGELOG.ES.md` from [LiteSpe
 
 Publishing a LiteSpec tag does not rebuild this repository. Run **Deploy sites** manually after a release to refresh GitHub Pages without a code change. For an offline preview, set `LITESPEC_CHANGELOG_DIR` to a local LiteSpec checkout. This skips the GitHub lookup and hides per-release download links.
 
+## Unicorn
+
+At build time, the site reads `README.md` from [Unicorn](https://github.com/quiro90/unicorn) to pull the footer support links. The `/unicorn/release/` page loads `CHANGELOG.md` and `CHANGELOG.ES.md` directly from GitHub in the browser.
+
 ## Local
 
+Run an Astro site locally:
+
 ```bash
-cd litespec
+cd litespec # or unicorn
 npm install
 npm run dev
 ```
+
+`home/` is plain static HTML and can be opened directly or served with any static server.
