@@ -1,11 +1,15 @@
 ---
 import Layout from './Layout.astro';
 import Diamond from './Diamond.astro';
-import { useT, agents, REPO, LATEST, VERSION, type Lang } from '../i18n';
+import { useT, agents, REPO, LATEST, type Lang } from '../i18n';
+import { loadChangelog } from '../changelog';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const latest = (await loadChangelog(lang))?.latest;
+const version = latest ? `v${latest.version}` : '';
+const notes = version ? `${t.changelog.path}#${version}` : LATEST;
 
 const installs = [
   { id: 'win', label: 'Windows', file: 'windows-amd64.zip', commands: ['.\\litespec.exe'] },
@@ -16,7 +20,9 @@ const installs = [
 <Layout lang={lang} title={t.title} description={t.description}>
     <section class="hero wrap">
       <div class="hero-gem reveal"><Diamond size={132} class="big" /></div>
-      <p class="badge reveal"><span class="dot"></span>{t.badge} · {VERSION}</p>
+      <a class="badge reveal" href={notes}>
+        <span class="dot"></span>{t.badge}{version && ` · ${version}`} <span class="badge-link">{t.changelog.notes} →</span>
+      </a>
       <h1 class="reveal">LiteSpec</h1>
       <p class="tagline reveal">{t.taglineA}<br /><span class="accent">{t.taglineB}</span></p>
       <div class="ctas reveal">
@@ -86,7 +92,7 @@ const installs = [
         </div>
         {installs.map((o, i) => (
           <div class="term-body" data-panel={o.id} hidden={i !== 0}>
-            <p class="term-c"># {t.extract} litespec-{VERSION}-{o.file}</p>
+            {version && <p class="term-c"># {t.extract} litespec-{version}-{o.file}</p>}
             {o.commands.map((cmd) => (
               <div class="term-line">
                 <code><span class="prompt">›</span> {cmd}</code>
@@ -96,6 +102,7 @@ const installs = [
           </div>
         ))}
       </div>
+      <p class="note reveal">{t.updateText}</p>
       <p class="note reveal"><a href={LATEST} target="_blank" rel="noopener">GitHub Releases →</a> <span class="soon">{t.installSoon}</span></p>
     </section>
 

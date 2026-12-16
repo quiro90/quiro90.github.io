@@ -95,10 +95,13 @@ html[data-theme='dark'] .moon, html[data-theme='light'] .sun { display: none; }
 .hero { text-align: center; padding: 120px 0 110px; }
 .hero-gem { display: grid; place-items: center; margin-bottom: 26px; }
 .badge {
-  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+  display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 18px;
   font-size: 0.8rem; color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card);
 }
+.badge:hover { border-color: var(--accent); }
+.badge-link, .cl-download { color: var(--accent); font-weight: 600; }
+.badge:hover .badge-link, .cl-download:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 h1 {
   margin: 0; font-size: clamp(3rem, 9vw, 5.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 700;
@@ -221,7 +224,7 @@ h3 { margin: 0 0 6px; font-size: 1.08rem; }
   content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 1px;
   background: linear-gradient(180deg, var(--accent), var(--line) 40%);
 }
-.cl-item { position: relative; padding: 0 0 44px 52px; }
+.cl-item { position: relative; padding: 0 0 44px 52px; scroll-margin-top: 18px; overflow-wrap: anywhere; }
 .cl-item:last-child { padding-bottom: 0; }
 .cl-node {
   position: absolute; left: 0; top: 0; width: 28px; height: 28px;
@@ -236,7 +239,8 @@ h3 { margin: 0 0 6px; font-size: 1.08rem; }
   color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px;
 }
 .cl-meta time { color: var(--muted); font-size: 0.86rem; font-family: var(--mono); }
-.cl-note { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.cl-download { font-size: 0.86rem; }
+.cl-note { margin: 12px 0; color: var(--muted); font-size: 0.9rem; font-style: italic; }
 .cl-group {
   padding: 16px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
   margin-top: 10px;
@@ -256,7 +260,7 @@ h3 { margin: 0 0 6px; font-size: 1.08rem; }
   font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border-radius: 6px;
   background: var(--accent-soft); color: var(--fg);
 }
-.cl-group a { color: var(--accent); }
+.cl-group a, .cl-note a { color: var(--accent); }
 
 /* Footer */
 .footer { display: flex; justify-content: space-between; align-items: center; padding: 34px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.86rem; }

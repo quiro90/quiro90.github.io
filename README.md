@@ -14,6 +14,12 @@ Sites for my projects, published with GitHub Pages.
 
 To add a site, create its folder, set its base path to `/<folder>` and add a card for it in `home/index.html`.
 
+## LiteSpec releases
+
+At build time, the site reads `CHANGELOG.md` and `CHANGELOG.ES.md` from [LiteSpec](https://github.com/quiro90/liteSpec) and checks which versions have a stable GitHub Release. The home page and installation examples use the latest matching entry. The benchmark keeps the version used in the experiment.
+
+Publishing a LiteSpec tag does not rebuild this repository. Run **Deploy sites** manually after a release to refresh GitHub Pages without a code change. For an offline preview, set `LITESPEC_CHANGELOG_DIR` to a local LiteSpec checkout. This skips the GitHub lookup and hides per-release download links.
+
 ## Local
 
 ```bash

@@ -3,9 +3,10 @@ export type Lang = 'es' | 'en';
 export const REPO = 'https://github.com/quiro90/liteSpec';
 export const RELEASES = `${REPO}/releases`;
 export const LATEST = `${REPO}/releases/latest`;
-export const VERSION = 'v0.1.10';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const changelogES = `${BASE}/changelog/`;
+const changelogEN = `${BASE}/en/changelog/`;
 
 export const agents = [
   'Claude Code', 'Codex', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Gemini CLI', 'Antigravity',
@@ -47,6 +48,7 @@ const t = {
     installTitle: 'Un ejecutable. Sin dependencias.',
     installText: 'Descargá y descomprimí el paquete para tu sistema y arquitectura. Si vas a instalar en un proyecto, copiá el ejecutable a la raíz del proyecto. Para una instalación global, podés dejarlo donde lo descomprimiste. Abrí una terminal junto al ejecutable, inicialo y seguí el menú.',
     extract: 'Descomprimí',
+    updateText: 'El instalador te avisa si hay una versión nueva. Para actualizar las reglas, descargá el nuevo ejecutable y volvé a instalar LiteSpec. Tus specs siguen siendo válidas.',
     installSoon: 'npm · yarn · nix — próximamente',
     copy: 'Copiar',
     copied: 'Copiado',
@@ -56,18 +58,20 @@ const t = {
     workflowKicker: 'Flujo de trabajo',
     workflowTitle: 'De la idea al cambio verificado.',
     steps: [
-      { t: 'Explore', d: 'Acordá con el agente qué querés lograr y qué queda fuera del cambio.' },
-      { t: 'Propose', d: 'Dividí el trabajo en pasos. Cada uno tiene un resultado esperado y una forma de comprobarlo.' },
-      { t: 'Apply', d: 'El agente implementa los pasos autorizados y registra qué comprobó y qué falta.' },
+      { t: 'Explore', d: 'Acordá el alcance con tu agente. El agente numera los requisitos y agrupa las preguntas que pueden cambiar el resultado.' },
+      { t: 'Propose', d: 'Cada paso indica qué requisitos cubre y cómo comprobar el resultado. El agente te avisa si alguno queda sin cubrir.' },
+      { t: 'Apply', d: 'El agente ejecuta y verifica cada paso aprobado. Anota qué decidió, por qué y cómo seguir.' },
       { t: 'Archive', d: 'Revisá el resultado y autorizá el cierre. El agente actualiza las notas afectadas y archiva el cambio.' },
     ],
-    workflowNote: '¿Cambió una decisión? Modify ajusta los pasos afectados y conserva el resto del avance. Con Verify podés revisar un paso o el cambio completo.',
+    workflowNote: 'Si agregás un requisito, Modify ajusta los pasos afectados y conserva el resto del avance. Con Verify podés revisar un paso o comparar el cambio completo con lo que pediste.',
     changelog: {
+      path: changelogES,
+      notes: 'Notas',
       title: 'Changelog — LiteSpec',
       description: 'Cambios destacados de cada versión de LiteSpec.',
       kicker: 'Changelog',
       heading: 'Qué cambió en cada versión.',
-      lead: 'Las novedades de LiteSpec, de la más reciente a la primera. Los binarios de cada versión están en GitHub Releases.',
+      lead: 'Consultá las novedades de cada versión y descargá los paquetes disponibles en GitHub Releases.',
       latest: 'Última',
       releases: 'Todas las releases',
       source: 'Ver en GitHub',
@@ -78,7 +82,7 @@ const t = {
     links: [
       { t: 'GitHub', h: REPO },
       { t: 'Releases', h: RELEASES },
-      { t: 'Changelog', h: `${BASE}/changelog/` },
+      { t: 'Changelog', h: changelogES },
       { t: 'Licencia MIT', h: `${REPO}/blob/main/LICENSE` },
     ],
   },
@@ -116,6 +120,7 @@ const t = {
     installTitle: 'One executable. No dependencies.',
     installText: 'Download and extract the package for your system and architecture. For a project installation, copy the executable to the project root. For a global installation, you can leave it where you extracted it. Open a terminal in the folder containing the executable, run it, and follow the menu prompts.',
     extract: 'Extract',
+    updateText: 'The installer lets you know when a new version is available. To update the rules, download the new executable and reinstall LiteSpec. Your existing specs remain valid.',
     installSoon: 'npm · yarn · nix — coming soon',
     copy: 'Copy',
     copied: 'Copied',
@@ -125,18 +130,20 @@ const t = {
     workflowKicker: 'Workflow',
     workflowTitle: 'From an idea to a verified change.',
     steps: [
-      { t: 'Explore', d: 'Agree with your agent on the outcome and the limits of the change.' },
-      { t: 'Propose', d: 'Break the work into steps. Each has an expected outcome and a way to check it.' },
-      { t: 'Apply', d: 'The agent implements the approved steps and records what it checked and what remains.' },
+      { t: 'Explore', d: 'Your agent numbers your requirements and groups questions that could affect the outcome. Agree on the scope together.' },
+      { t: 'Propose', d: 'Each step lists the requirements it covers and how to check the result. Your agent flags any gaps.' },
+      { t: 'Apply', d: 'Your agent completes and verifies each approved step, then records what it decided, why, and how to continue.' },
       { t: 'Archive', d: 'Review the result and approve closure. The agent updates the affected notes and archives the change.' },
     ],
-    workflowNote: 'Plans changed? Modify revises the affected steps and preserves the rest of your progress. Use Verify to review one step or the whole change.',
+    workflowNote: 'When you add a requirement, Modify revises the affected steps and preserves the rest of your progress. Use Verify to review one step or check the whole change against your request.',
     changelog: {
+      path: changelogEN,
+      notes: 'Release notes',
       title: 'Changelog — LiteSpec',
       description: 'Notable changes in each LiteSpec version.',
       kicker: 'Changelog',
       heading: 'What changed in each version.',
-      lead: 'What is new in LiteSpec, from the latest version to the first. Binaries for each version are on GitHub Releases.',
+      lead: 'See what changed in each version and download available packages from GitHub Releases.',
       latest: 'Latest',
       releases: 'All releases',
       source: 'View on GitHub',
@@ -147,7 +154,7 @@ const t = {
     links: [
       { t: 'GitHub', h: REPO },
       { t: 'Releases', h: RELEASES },
-      { t: 'Changelog', h: `${BASE}/en/changelog/` },
+      { t: 'Changelog', h: changelogEN },
       { t: 'MIT License', h: `${REPO}/blob/main/LICENSE` },
     ],
   },
